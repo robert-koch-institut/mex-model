@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add missing `msgid_plural` forms for all array fields in `de.po` and `en.po`
 - schema checks now flag msgids scoped to an unknown entity or to an entity that lacks
   the field
+- add examples for `geoNamesId` in `extracted-location` and `merged-location`
+  and for `useScheme` in the extension definition
+- schema checks now require string fields with a regex `pattern` to have
+  `examples` that match that pattern
 
 ### Changes
 

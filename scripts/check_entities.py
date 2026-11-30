@@ -256,6 +256,39 @@ def find_field_identity_violations(
     return violations
 
 
+def _iter_patterned_string_nodes(
+    node: object, path: str
+) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Yield (path, node) for every string definition carrying a regex pattern."""
+    if isinstance(node, dict):
+        if node.get("type") == "string" and "pattern" in node:
+            yield path, node
+        for key, value in node.items():
+            yield from _iter_patterned_string_nodes(value, f"{path}.{key}")
+    elif isinstance(node, list):
+        for index, item in enumerate(node):
+            yield from _iter_patterned_string_nodes(item, f"{path}[{index}]")
+
+
+def find_missing_pattern_example_violations(
+    schema_name: str, schema: dict[str, Any]
+) -> list[str]:
+    """Check that string fields with a regex pattern have matching examples."""
+    violations = []
+    for path, node in _iter_patterned_string_nodes(schema, schema_name):
+        examples = node.get("examples")
+        if not examples:
+            violations.append(f"{path}: has a pattern but no examples")
+            continue
+        pattern = re.compile(str(node["pattern"]))
+        violations.extend(
+            f"{path}: example {example!r} does not match pattern"
+            for example in examples
+            if not isinstance(example, str) or not pattern.search(example)
+        )
+    return violations
+
+
 def _iter_translated_entries(
     po_text: str,
 ) -> Iterator[tuple[str | None, str, str | None]]:
@@ -591,6 +624,7 @@ def _collect_violations() -> list[str]:
     for name, schema in sorted(all_entities.items()):
         violations += find_field_validation_violations(name, schema)
         violations += find_annotation_uri_violations(name, schema)
+        violations += find_missing_pattern_example_violations(name, schema)
     for name, schema in sorted(MERGED_MODEL_JSON_BY_NAME.items()):
         violations += find_superseded_gate_violations(f"merged-{name}", schema)
     violations += find_extracted_merged_parity_violations(
@@ -631,12 +665,16 @@ def _collect_violations() -> list[str]:
     for name, schema in sorted(FIELD_JSON_BY_NAME.items()):
         violations += find_meta_schema_violations(f"fields/{name}", schema)
         violations += find_id_path_violations(name, "fields", schema)
+        violations += find_missing_pattern_example_violations(f"fields/{name}", schema)
     extension_definition = _load_extension_definition()
     violations += find_meta_schema_violations(
         "extension/definition", extension_definition
     )
     violations += find_id_path_violations(
         "definition", "extension", extension_definition
+    )
+    violations += find_missing_pattern_example_violations(
+        "extension/definition", extension_definition
     )
     return violations
 
