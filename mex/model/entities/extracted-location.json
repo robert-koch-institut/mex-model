@@ -12,6 +12,11 @@
                 "http://www.wikidata.org/entity/P1566"
             ],
             "items": {
+                "examples": [
+                    "https://www.geonames.org/2950159",
+                    "https://www.geonames.org/2921044",
+                    "https://www.geonames.org/2911298"
+                ],
                 "format": "uri",
                 "pattern": "^https://www\\.geonames\\.org/[0-9]+$",
                 "type": "string"
