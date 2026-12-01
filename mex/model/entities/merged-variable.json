@@ -99,10 +99,12 @@
                     },
                     {
                         "label": "Akute Rhinopharyngitis",
+                        "language": "de",
                         "value": "J00"
                     },
                     {
                         "label": "Yes",
+                        "language": "en",
                         "value": "1"
                     },
                     {
