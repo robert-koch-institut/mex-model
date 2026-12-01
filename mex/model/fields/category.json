@@ -17,6 +17,15 @@
             ],
             "type": "string"
         },
+        "language": {
+            "enum": [
+                "de",
+                "en",
+                "fr",
+                "es",
+                "ru"
+            ]
+        },
         "value": {
             "description": "The value of the variable.",
             "examples": [
