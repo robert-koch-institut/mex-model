@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- new `vocabulary-checks` to validate concepts and concept-schemes
 - add missing `.description` translations for 25 entity fields in `de.po` and `en.po`
 - add missing `msgid_plural` forms for all array fields in `de.po` and `en.po`
 - schema checks now flag msgids scoped to an unknown entity or to an entity that lacks
@@ -20,6 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- BREAKING: `concept.json` and `concept-scheme.json` now describe the vocabulary
+  files as they are actually written:
+  - `prefLabel`: an object with `de` and `en` (both required)
+  - `note` and every `altLabel` and `definition` item: an object with `de` and/or `en`
+  - concept scheme `label`: a string, now required
+  - concept scheme `description`: an object with `de` and/or `en`
+- split `scripts/check_schemas.py` into entity and vocabulary checks
 - schema checks now require both a label and a description for every field and language
 - merge translations that are identical for every entity into one context-free
   entry in `de.po` and `en.po`, and drop scoped entries that repeat the fallback
@@ -32,8 +40,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- remove the stray `entityType` key from `activity-type-1` and `activity-type-3`
+
 ### Fixed
 
+- fix the health-activity code of `resource-creation-method-7`: `MODELS_SIMULATION`
+  does not exist in the EU vocabulary, the published code is `MODELS_SIMULATIONS`
+- turn the health-category description in `concept-schemes.json` into a `de`/`en`
+  object like every other scheme
 - fix `isbnIssn` label being scoped to `Activity` instead of `BibliographicResource`
 - fix missing english label for `Activity.publication`
 - fix wrong `msgid_plural` for `instrumentToolOrApparatus` and `Location.name`

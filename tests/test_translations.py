@@ -1,7 +1,7 @@
 from collections.abc import Mapping
 
 import pytest
-from check_schemas import (
+from check_entities import (
     find_malformed_msgid_violations,
     find_misplaced_translation_violations,
     find_missing_entity_label_violations,
