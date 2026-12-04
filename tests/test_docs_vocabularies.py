@@ -256,6 +256,11 @@ def test_table() -> None:
     directive.columns = MExVocabulariesDirective.columns
     directive.column_widths = MExVocabulariesDirective.column_widths
     directive._cell.side_effect = lambda text, **_: text
+    head_row, concept_row = nodes.row(), nodes.row()
+    directive.state.build_table.return_value.findall.return_value = [
+        head_row,
+        concept_row,
+    ]
     vocabulary = make_vocabulary(
         concepts=[
             {
@@ -277,6 +282,25 @@ def test_table() -> None:
         ),
         directive.lineno,
     )
+    directive._register_concept.assert_called_once_with(
+        f"{ITEM}/frequency-1", concept_row
+    )
+
+
+def test_register_concept() -> None:
+    directive = MagicMock()
+    directive.env.docname = "controlled-vocabularies"
+    directive.env.domaindata = {"std": {"labels": {}, "anonlabels": {}}}
+    row = nodes.row()
+
+    MExVocabulariesDirective._register_concept(directive, f"{ITEM}/frequency-1", row)
+
+    assert row["ids"] == ["frequency-1"]
+    name = f"{ITEM}/frequency-1"
+    assert directive.env.domaindata["std"] == {
+        "labels": {name: ("controlled-vocabularies", "frequency-1", name)},
+        "anonlabels": {name: ("controlled-vocabularies", "frequency-1")},
+    }
 
 
 @pytest.mark.parametrize(

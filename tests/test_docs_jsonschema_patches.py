@@ -36,12 +36,33 @@ def test_simpletype_links_use_scheme(
     assert schema == {"type": "string"}
 
 
+def test_simpletype_links_examples_of_use_scheme(
+    monkeypatch: pytest.MonkeyPatch, renderer: MagicMock
+) -> None:
+    original = MagicMock(return_value=["row"])
+    monkeypatch.setattr(jsonschema_patches, "_original_simpletype", original)
+    concept = "https://mex.rki.de/item/frequency-1"
+    schema = {
+        "examples": [concept],
+        "useScheme": "https://mex.rki.de/item/frequency",
+    }
+
+    jsonschema_patches._simpletype(renderer, schema)
+
+    (examples,) = original.call_args.args[1]["examples"]
+    assert examples == f":ref:`{concept} <{concept}>`"
+    assert isinstance(examples, NoEscape)
+
+
 def test_simpletype_without_use_scheme(
     monkeypatch: pytest.MonkeyPatch, renderer: MagicMock
 ) -> None:
     monkeypatch.setattr(jsonschema_patches, "_original_simpletype", lambda *_: ["row"])
 
-    assert jsonschema_patches._simpletype(renderer, {"type": "string"}) == ["row"]
+    schema = {"examples": ["2014-08-24"], "type": "string"}
+
+    assert jsonschema_patches._simpletype(renderer, schema) == ["row"]
+    assert schema["examples"] == ["2014-08-24"]
 
 
 @pytest.mark.parametrize(
@@ -93,6 +114,9 @@ def test_cell_converts_ref_roles(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert jsonschema_patches._cell(MagicMock(), ":ref:`a` and :ref:`b <c>`") == [
         "{ref}`a` and {ref}`b <c>`"
+    ]
+    assert jsonschema_patches._cell(MagicMock(), ":jsonschema-ref:`/a/b`") == [
+        "{jsonschema-ref}`/a/b`"
     ]
     assert jsonschema_patches._cell(MagicMock(), 42) == [42]
 

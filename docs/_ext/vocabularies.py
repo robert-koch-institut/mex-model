@@ -3,8 +3,9 @@
 The vocabularies are not JSON schemas but plain arrays of concepts, so they cannot be
 rendered with the `jsonschema` directive that is used for entities and fields. This
 module provides a `mexvocabularies` directive instead, which renders one section with
-one concept table per vocabulary and registers the concept scheme identifiers as labels,
-so that the `useScheme` properties of the entities can link to them.
+one concept table per vocabulary and registers the concept scheme identifiers and the
+concept identifiers as labels, so that the `useScheme` properties and the examples of
+the entities can link to them.
 """
 
 import json
@@ -198,7 +199,23 @@ class MExVocabulariesDirective(SphinxDirective):
             for concept in vocabulary.concepts
         ]
         state = cast("Body", self.state)  # the table builder lives on the body state
-        return state.build_table((self.column_widths, head, body), self.lineno)
+        table = state.build_table((self.column_widths, head, body), self.lineno)
+        rows = list(table.findall(nodes.row))[len(head) :]
+        for concept, row in zip(vocabulary.concepts, rows, strict=True):
+            self._register_concept(str(concept["identifier"]), row)
+        return table
+
+    def _register_concept(self, identifier: str, row: nodes.row) -> None:
+        """Anchor a concept's table row and register its identifier as a label."""
+        anchor = nodes.make_id(identifier.removeprefix(ITEM_URL))
+        row["ids"].append(anchor)
+        name = normalize_name(identifier)
+        self.env.domaindata["std"]["labels"][name] = (
+            self.env.docname,
+            anchor,
+            identifier,
+        )
+        self.env.domaindata["std"]["anonlabels"][name] = (self.env.docname, anchor)
 
     def _cell(self, text: str, *, escape: bool = True) -> Cell:
         """Convert a string into a cell as expected by the docutils table builder."""

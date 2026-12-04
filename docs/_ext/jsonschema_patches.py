@@ -3,10 +3,12 @@
 sphinx-jsonschema offers no hooks to customize its tables, so this module patches a few
 methods of its `WideFormat` renderer when the extension is set up:
 
-- `useScheme` properties get a row linking to the vocabulary they draw values from
+- `useScheme` properties get a row linking to the vocabulary they draw values from,
+  and the examples of such properties link to the concepts of that vocabulary
 - `default` and `pattern` values are rendered verbatim as inline code
-- `:ref:` roles are converted to MyST syntax, because all pages are markdown and
-  sphinx-jsonschema parses its table cells with the parser of the including page
+- `:ref:` and `:jsonschema-ref:` roles are converted to MyST syntax, because all
+  pages are markdown and sphinx-jsonschema parses its table cells with the parser of
+  the including page
 - the `supersededBy` if/then/else gate of merged schemas is folded into a note
 """
 
@@ -21,7 +23,7 @@ from sphinx.application import Sphinx
 wide_format = importlib.import_module("sphinx-jsonschema.wide_format")
 WideFormat = wide_format.WideFormat
 NoEscape = wide_format.NoEscape
-RST_REF_PATTERN = re.compile(r":ref:`")
+RST_REF_PATTERN = re.compile(r":(ref|jsonschema-ref):`")
 VERBATIM_KEYS = ("default", "pattern")
 SUPERSEDED_GATE_IF = {"properties": {"supersededBy": {"type": "null"}}}
 SUPERSEDED_GATE_NOTE = (
@@ -71,7 +73,11 @@ def _simpletype(
     self: Any,  # noqa: ANN401 - WideFormat lives in a non-importable module
     schema: dict[str, Any],
 ) -> list[Any]:
-    """Render the `useScheme` property as a link to the vocabulary."""
+    """Render the `useScheme` property and its examples as links to the vocabulary."""
+    if "useScheme" in schema and "examples" in schema:
+        schema["examples"] = [
+            NoEscape(f":ref:`{example} <{example}>`") for example in schema["examples"]
+        ]
     rows: list[Any] = _original_simpletype(self, schema)
     if "useScheme" in schema:
         scheme = schema.pop("useScheme")
@@ -107,9 +113,12 @@ def _cell(
     self: Any,  # noqa: ANN401 - WideFormat lives in a non-importable module
     text: Any,  # noqa: ANN401 - cells may hold any json value
 ) -> list[Any]:
-    """Convert `:ref:` roles to MyST syntax, as cells are parsed as markdown."""
+    """Convert `:ref:`-like roles to MyST syntax, as cells are parsed as markdown.
+
+    Otherwise, MyST reads a cell starting with `:jsonschema-ref:` as a field list.
+    """
     if isinstance(text, str):
-        text = RST_REF_PATTERN.sub("{ref}`", text)
+        text = RST_REF_PATTERN.sub(r"{\1}`", text)
     cell: list[Any] = _original_cell(self, text)
     return cell
 
