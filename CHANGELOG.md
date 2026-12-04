@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- added updated specification for MEx
 - new `vocabulary-checks` to validate concepts and concept-schemes
 - add missing `.description` translations for 25 entity fields in `de.po` and `en.po`
 - add missing `msgid_plural` forms for all array fields in `de.po` and `en.po`

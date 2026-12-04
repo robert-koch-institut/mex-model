@@ -25,3 +25,17 @@ table.docutils {
     margin-left: 0;
     margin-right: auto;
 }
+
+/* Highlight the vocabulary concept an example links to. */
+
+table.docutils tr:target {
+    background-color: #fbe54e55;
+}
+
+/* Show the field names of schema tables without list styling. */
+
+table.docutils td > ul.simple {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
