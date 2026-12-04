@@ -6,8 +6,8 @@ Provides:
     {mex-field} fieldname     - renders a single field schema table
 """
 
-import os
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -83,6 +83,7 @@ class MExFieldDirective(_MExSchemaDirective):
         field = self.arguments[0].strip().lower()
         return self._render([MODEL_DIR / "fields" / f"{field}.json"])
 
+
 class MExEntityListDirective(SphinxDirective):
     """Render an overview table of all entity schemas."""
 
@@ -116,13 +117,11 @@ class MExEntityListDirective(SphinxDirective):
             )
             variants = "Yes" if has_extracted_variant else "No"
 
-            description = " ".join(
-                str(schema.get("description", "")).split()
-            ).replace("|", r"\|")
-
-            rows.append(
-                f"| {entity_name} | {variants} | {description} |"
+            description = " ".join(str(schema.get("description", "")).split()).replace(
+                "|", r"\|"
             )
+
+            rows.append(f"| {entity_name} | {variants} | {description} |")
 
         lines = [
             "| Entity | Extracted/Merged | Description |",
@@ -131,6 +130,7 @@ class MExEntityListDirective(SphinxDirective):
         ]
 
         return self.parse_text_to_nodes("\n".join(lines))
+
 
 def to_filename(entity_name: str) -> str:
     """Convert 'AccessPlatform' to 'access-platform'."""

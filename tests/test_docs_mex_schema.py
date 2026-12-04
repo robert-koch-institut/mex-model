@@ -1,9 +1,9 @@
+import json
 from pathlib import Path
 from unittest.mock import MagicMock
 
-import pytest
-import json
 import mex_schema
+import pytest
 from mex_schema import (
     MODEL_DIR,
     MExEntityDirective,
@@ -105,6 +105,7 @@ def test_render_unknown_schema() -> None:
 
     directive.parse_text_to_nodes.assert_not_called()
 
+
 def test_entity_list_run(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
@@ -151,6 +152,7 @@ def test_entity_list_run(
     assert "| Resource | Yes | A dataset. |" in table
     assert "| ConceptScheme | No | A controlled vocabulary. |" in table
     assert "Extracted Resource" not in table
+
 
 def test_setup() -> None:
     app = MagicMock()

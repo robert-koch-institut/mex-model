@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from typing import Any
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, call
 
 import pytest
 import vocabularies
@@ -88,6 +88,7 @@ def test_load_vocabularies(vocabulary_dir: Path) -> None:
     # a mismatching inScheme is kept, so both spellings can be linked
     assert other.identifiers == {f"{ITEM}/other-thing", f"{ITEM}/other"}
 
+
 def test_load_scheme_usage_recursively(tmp_path: Path) -> None:
     entities_dir = tmp_path / "entities"
     entities_dir.mkdir()
@@ -108,9 +109,7 @@ def test_load_scheme_usage_recursively(tmp_path: Path) -> None:
                         {"type": "null"},
                     ]
                 },
-                "anotherLicense": {
-                    "allOf": [{"useScheme": scheme}]
-                },
+                "anotherLicense": {"allOf": [{"useScheme": scheme}]},
             },
         },
     )
@@ -128,6 +127,7 @@ def test_load_scheme_usage_recursively(tmp_path: Path) -> None:
     assert load_scheme_usage(entities_dir) == {
         scheme: ["Distribution"],
     }
+
 
 def test_vocabulary_list_directive_run(
     vocabulary_dir: Path,
@@ -169,15 +169,14 @@ def test_vocabulary_list_directive_run(
     header = table_data[1]
     rows = table_data[2]
 
-    assert header == [
-        ["Vocabulary", "File", "Used by", "Concepts"]
-    ]
+    assert header == [["Vocabulary", "File", "Used by", "Concepts"]]
     assert [
         "Frequency vocabulary",
         "frequency",
         "Resource",
         "How often",
     ] in rows
+
 
 def test_directive_run(monkeypatch: pytest.MonkeyPatch, vocabulary_dir: Path) -> None:
     logger = MagicMock()
@@ -311,10 +310,7 @@ def test_setup() -> None:
         "parallel_write_safe": True,
         "version": "1.0",
     }
-    app.add_directive.assert_called_once_with(
-        "mexvocabularies", MExVocabulariesDirective
-    )
-    app.add_directive.assert_any_call(
-    "mexvocabularylist",
-    MExVocabularyListDirective,
-    )
+    assert app.add_directive.call_args_list == [
+        call("mexvocabularies", MExVocabulariesDirective),
+        call("mexvocabularylist", MExVocabularyListDirective),
+    ]

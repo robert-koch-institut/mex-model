@@ -1,9 +1,10 @@
-"""Standalone schema-correctness checks for mex-model.
+"""Standalone correctness checks for the mex-model entity and field schemas.
 
-Run directly (`uv run python scripts/check_schemas.py`) or via the
-`schema-checks` pre-commit hook. The same `find_*_violations` functions are
+Run directly (`uv run python scripts/check_entities.py`) or via the
+`entity-checks` pre-commit hook. The same `find_*_violations` functions are
 imported by the test suite for both real-data regression tests and
-fixture-based self-tests.
+fixture-based self-tests. Checks on the vocabularies, and on entity references
+into them, live in `check_vocabularies.py`.
 """
 
 import json
@@ -22,27 +23,17 @@ from mex.model import (
     FIELD_JSON_BY_NAME,
     I18N_PO_DATA_BY_LANGUAGE,
     MERGED_MODEL_JSON_BY_NAME,
-    VOCABULARY_JSON_BY_NAME,
 )
 
+ANNOTATION_URI_KEYS = ("closeMatch", "exactMatch", "sameAs", "subPropertyOf")
 EXCLUDED_PROVENANCE_FIELDS = frozenset(
     {"hadPrimarySource", "identifierInPrimarySource", "stableTargetId"}
 )
-ANNOTATION_URI_KEYS = ("closeMatch", "exactMatch", "sameAs", "subPropertyOf")
 MSGID_PATTERN = re.compile(r'^msgid "((?:[^"\\]|\\.)*)"')
 MSGCTXT_PATTERN = re.compile(r'^msgctxt "((?:[^"\\]|\\.)*)"')
-
-
-def _iter_use_scheme_nodes(node: object) -> Iterator[dict[str, Any]]:
-    """Yield every dict with a `useScheme` key found anywhere in a json structure."""
-    if isinstance(node, dict):
-        if "useScheme" in node:
-            yield node
-        for value in node.values():
-            yield from _iter_use_scheme_nodes(value)
-    elif isinstance(node, list):
-        for item in node:
-            yield from _iter_use_scheme_nodes(item)
+MSGID_PLURAL_PATTERN = re.compile(r'^msgid_plural "((?:[^"\\]|\\.)*)"')
+MSGSTR_PATTERN = re.compile(r'^msgstr(?:\[\d+\])? "((?:[^"\\]|\\.)*)"')
+CONTINUATION_PATTERN = re.compile(r'^"((?:[^"\\]|\\.)*)"')
 
 
 def _iter_refs(node: object) -> Iterator[str]:
@@ -265,148 +256,209 @@ def find_field_identity_violations(
     return violations
 
 
-def find_unregistered_vocabulary_violations(
-    vocabulary_names: Iterable[str], concept_scheme_identifiers: set[str]
+def _iter_patterned_string_nodes(
+    node: object, path: str
+) -> Iterator[tuple[str, dict[str, Any]]]:
+    """Yield (path, node) for every string definition carrying a regex pattern."""
+    if isinstance(node, dict):
+        if node.get("type") == "string" and "pattern" in node:
+            yield path, node
+        for key, value in node.items():
+            yield from _iter_patterned_string_nodes(value, f"{path}.{key}")
+    elif isinstance(node, list):
+        for index, item in enumerate(node):
+            yield from _iter_patterned_string_nodes(item, f"{path}[{index}]")
+
+
+def find_missing_pattern_example_violations(
+    schema_name: str, schema: dict[str, Any]
 ) -> list[str]:
-    """Check every vocabulary file is registered in concept-schemes.json."""
+    """Check that string fields with a regex pattern have matching examples."""
     violations = []
-    for name in sorted(vocabulary_names):
-        identifier = f"https://mex.rki.de/item/{name.replace('_', '-')}"
-        if identifier not in concept_scheme_identifiers:
-            violations.append(
-                f"{name}: identifier {identifier!r} not found in concept-schemes.json"
-            )
-    return violations
-
-
-def find_duplicate_concept_id_violations(
-    vocabularies_by_name: dict[str, list[dict[str, Any]]],
-) -> list[str]:
-    """Check that concept identifiers are unique within each vocabulary."""
-    violations = []
-    for name, concepts in sorted(vocabularies_by_name.items()):
-        seen: set[str] = set()
-        for concept in concepts:
-            identifier = concept["identifier"]
-            if identifier in seen:
-                violations.append(f"{name}: duplicate identifier {identifier!r}")
-            seen.add(identifier)
-    return violations
-
-
-def find_unresolved_example_violations(
-    all_schemas_by_name: dict[str, dict[str, Any]],
-    vocabularies_by_name: dict[str, list[dict[str, Any]]],
-) -> list[str]:
-    """Check that entity field examples resolve to real vocabulary concepts."""
-    violations = []
-    for schema_name, schema in sorted(all_schemas_by_name.items()):
-        for use_scheme_node in _iter_use_scheme_nodes(schema):
-            if "examples" not in use_scheme_node:
-                continue
-            use_scheme = str(use_scheme_node["useScheme"])
-            examples = list(use_scheme_node["examples"])
-            vocabulary_name = use_scheme.rsplit("/", 1)[-1].replace("-", "_")
-            concepts = vocabularies_by_name.get(vocabulary_name)
-            if concepts is None:
-                violations.append(
-                    f"{schema_name}: useScheme {use_scheme!r} has no matching "
-                    "vocabulary file"
-                )
-                continue
-            known_ids = {concept["identifier"] for concept in concepts}
-            violations.extend(
-                f"{schema_name}: example {example!r} not found in "
-                f"vocabulary {vocabulary_name!r}"
-                for example in examples
-                if example not in known_ids
-            )
-    return violations
-
-
-def find_unresolved_use_scheme_violations(
-    all_schemas_by_name: dict[str, dict[str, Any]],
-    vocabularies_by_name: dict[str, list[dict[str, Any]]],
-) -> list[str]:
-    """Check that every useScheme reference resolves to a known vocabulary.
-
-    A vocabulary matches either by its filename-derived identifier or by the
-    `inScheme` value of any of its concepts, since the two do not always
-    agree.
-    """
-    known_schemes = {
-        f"https://mex.rki.de/item/{name.replace('_', '-')}"
-        for name in vocabularies_by_name
-    } | {
-        str(concept["inScheme"])
-        for concepts in vocabularies_by_name.values()
-        for concept in concepts
-        if "inScheme" in concept
-    }
-    violations: list[str] = []
-    for schema_name, schema in sorted(all_schemas_by_name.items()):
-        use_schemes = {
-            str(node["useScheme"]) for node in _iter_use_scheme_nodes(schema)
-        }
+    for path, node in _iter_patterned_string_nodes(schema, schema_name):
+        examples = node.get("examples")
+        if not examples:
+            violations.append(f"{path}: has a pattern but no examples")
+            continue
+        pattern = re.compile(str(node["pattern"]))
         violations.extend(
-            f"{schema_name}: useScheme {use_scheme!r} has no matching vocabulary"
-            for use_scheme in sorted(use_schemes)
-            if use_scheme not in known_schemes
+            f"{path}: example {example!r} does not match pattern"
+            for example in examples
+            if not isinstance(example, str) or not pattern.search(example)
         )
     return violations
 
 
-def _extract_msgids(po_text: str) -> set[tuple[str | None, str]]:
-    """Extract all `(msgctxt, msgid)` pairs from a raw .po file's text.
+def _iter_translated_entries(
+    po_text: str,
+) -> Iterator[tuple[str | None, str, str | None]]:
+    """Yield `(msgctxt, msgid, msgid_plural)` for each translated .po entry.
 
     Entries without an `msgctxt` yield a `None` context; those act as the
-    fallback that applies to every entity.
+    fallback that applies to every entity. Entries with an empty `msgstr` (or
+    an empty `msgstr[n]` plural form) are skipped, because gettext falls back
+    to the raw msgid for them. A multi-line `msgstr ""` followed by
+    continuation lines counts as translated.
     """
-    msgids: set[tuple[str | None, str]] = set()
     context: str | None = None
-    for line in po_text.splitlines():
+    msgid: str | None = None
+    plural: str | None = None
+    msgstrs: list[bool] = []
+    for line in [*po_text.splitlines(), ""]:
         if match := MSGCTXT_PATTERN.match(line):
             context = match.group(1)
         elif match := MSGID_PATTERN.match(line):
-            msgids.add((context, match.group(1)))
+            msgid = match.group(1)
+        elif match := MSGID_PLURAL_PATTERN.match(line):
+            plural = match.group(1)
+        elif match := MSGSTR_PATTERN.match(line):
+            msgstrs.append(bool(match.group(1)))
+        elif (match := CONTINUATION_PATTERN.match(line)) and msgstrs:
+            msgstrs[-1] = msgstrs[-1] or bool(match.group(1))
         elif not line.strip():
-            context = None
-    return msgids
+            if msgid is not None and msgstrs and all(msgstrs):
+                yield context, msgid, plural
+            context, msgid, plural, msgstrs = None, None, None, []
 
 
-def _has_translation(
-    msgids: set[tuple[str | None, str]], entity_name: str, field: str
+def _extract_msgids(po_text: str) -> set[tuple[str | None, str]]:
+    """Extract the `(msgctxt, msgid)` pairs of all translated .po entries."""
+    return {(context, msgid) for context, msgid, _ in _iter_translated_entries(po_text)}
+
+
+def _extract_plural_msgids(po_text: str) -> set[tuple[str | None, str, str]]:
+    """Extract the `(msgctxt, msgid, msgid_plural)` triples of translated entries."""
+    return {
+        (context, msgid, plural)
+        for context, msgid, plural in _iter_translated_entries(po_text)
+        if plural is not None
+    }
+
+
+def _has_msgid(
+    msgids: set[tuple[str | None, str]], entity_name: str, msgid: str
 ) -> bool:
-    """Check whether one entity's field is covered by any msgid in a .po file."""
-    return any(
-        context in (None, entity_name)
-        and (msgid == field or msgid.startswith(f"{field}."))
-        for context, msgid in msgids
-    )
+    """Check whether a msgid is visible to an entity, scoped to it or context-free."""
+    return (None, msgid) in msgids or (entity_name, msgid) in msgids
 
 
 def find_missing_translation_violations(
     field_names_by_entity: Mapping[str, Iterable[str]],
     po_data_by_language: dict[str, str],
 ) -> list[str]:
-    """Check that every field has a translated label in each i18n .po file.
+    """Check that every field has a label and a description in each .po file.
 
-    A field matches either an exact `msgid` (e.g. `supersededBy`) or one
-    prefixed with the field name followed by a dot (e.g.
-    `abstract.singular`, `abstract.description`). The matching msgid must
-    either carry the entity's own `msgctxt` or no `msgctxt` at all, because a
-    msgid scoped to a different entity is not found when the label is looked
-    up for this one and the UI falls back to the raw msgid.
+    The label is the `<field>.singular` msgid, or the bare `<field>` msgid
+    (e.g. `supersededBy`). The description is the `<field>.description`
+    msgid. Each matching msgid must either carry the entity's own `msgctxt`
+    or no `msgctxt` at all, because a msgid scoped to a different entity is
+    not found when the label is looked up for this one and the UI falls back
+    to the raw msgid.
     """
     violations: list[str] = []
     for language, po_text in sorted(po_data_by_language.items()):
         msgids = _extract_msgids(po_text)
-        violations.extend(
-            f"{language}: no translation found for field {entity_name}.{field}"
-            for entity_name, field_names in sorted(field_names_by_entity.items())
-            for field in sorted(set(field_names))
-            if not _has_translation(msgids, entity_name, field)
-        )
+        for entity_name, field_names in sorted(field_names_by_entity.items()):
+            for field in sorted(set(field_names)):
+                prefix = f"{language}: no translation found for {entity_name}.{field}"
+                if not (
+                    _has_msgid(msgids, entity_name, f"{field}.singular")
+                    or _has_msgid(msgids, entity_name, field)
+                ):
+                    violations.append(f"{prefix}.singular")
+                if not _has_msgid(msgids, entity_name, f"{field}.description"):
+                    violations.append(f"{prefix}.description")
+    return violations
+
+
+def find_missing_plural_translation_violations(
+    array_field_names_by_entity: Mapping[str, Iterable[str]],
+    po_data_by_language: dict[str, str],
+) -> list[str]:
+    """Check that every array field has a plural label in each .po file.
+
+    The plural label is an entry with `msgid "<field>.singular"` and
+    `msgid_plural "<field>.plural"`. Like the singular label, it must either
+    carry the entity's own `msgctxt` or no `msgctxt` at all.
+    """
+    violations: list[str] = []
+    for language, po_text in sorted(po_data_by_language.items()):
+        plurals = _extract_plural_msgids(po_text)
+        for entity_name, field_names in sorted(array_field_names_by_entity.items()):
+            for field in sorted(set(field_names)):
+                pair = (f"{field}.singular", f"{field}.plural")
+                if (None, *pair) not in plurals and (entity_name, *pair) not in plurals:
+                    violations.append(
+                        f"{language}: no plural translation found for "
+                        f"{entity_name}.{field}.plural"
+                    )
+    return violations
+
+
+def find_misplaced_translation_violations(
+    field_names_by_entity: Mapping[str, Iterable[str]],
+    po_data_by_language: dict[str, str],
+) -> list[str]:
+    """Check that every entity-scoped msgid belongs to a field of that entity.
+
+    A msgid scoped to an unknown entity, or to an entity that lacks the field,
+    is never looked up and usually means the `msgctxt` was set to the wrong
+    entity. Context-free msgids are not checked.
+    """
+    violations: list[str] = []
+    for language, po_text in sorted(po_data_by_language.items()):
+        for context, msgid in sorted(
+            (context, msgid)
+            for context, msgid in _extract_msgids(po_text)
+            if context is not None
+        ):
+            if context not in field_names_by_entity:
+                violations.append(
+                    f"{language}: msgctxt {context!r} is not a known entity "
+                    f"(msgid {msgid!r})"
+                )
+                continue
+            field = msgid.split(".", 1)[0]
+            if field not in set(field_names_by_entity[context]):
+                violations.append(
+                    f"{language}: msgctxt {context!r} has msgid {msgid!r} "
+                    f"but {context} has no field {field}"
+                )
+    return violations
+
+
+MSGID_SUFFIXES = ("singular", "description")
+
+
+def find_malformed_msgid_violations(po_data_by_language: dict[str, str]) -> list[str]:
+    """Check that msgid suffixes and msgid_plural keys follow the naming scheme.
+
+    A dotted msgid must end in one of `MSGID_SUFFIXES`; bare msgids (entity
+    labels, `supersededBy`) are not checked. A `msgid_plural` is only allowed
+    on a `<field>.singular` msgid and must be `<field>.plural`.
+    """
+    violations: list[str] = []
+    for language, po_text in sorted(po_data_by_language.items()):
+        for _, msgid in sorted(_extract_msgids(po_text), key=lambda key: key[1]):
+            _, dot, suffix = msgid.partition(".")
+            if dot and suffix not in MSGID_SUFFIXES:
+                violations.append(
+                    f"{language}: msgid {msgid!r} has invalid suffix {suffix!r}"
+                )
+        for _, msgid, plural in sorted(
+            _extract_plural_msgids(po_text), key=lambda key: key[1:]
+        ):
+            field, _, suffix = msgid.partition(".")
+            if suffix == "singular" and plural != f"{field}.plural":
+                violations.append(
+                    f"{language}: msgid {msgid!r} has msgid_plural {plural!r}, "
+                    f"expected {field + '.plural'!r}"
+                )
+            elif suffix != "singular":
+                violations.append(
+                    f"{language}: msgid {msgid!r} has a msgid_plural but is not "
+                    "a .singular msgid"
+                )
     return violations
 
 
@@ -451,7 +503,7 @@ def find_orphaned_field_violations(
     ]
 
 
-def _find_uri_list_violations(location: str, value: object) -> list[str]:
+def uri_list_violations(location: str, value: object) -> list[str]:
     """Check that an annotation is an array of well-formed, unique URIs.
 
     `extension/definition.json` declares `closeMatch` and `exactMatch` as arrays,
@@ -482,24 +534,9 @@ def find_annotation_uri_violations(
     for field_name, definition in sorted(schema.get("properties", {}).items()):
         for key in ANNOTATION_URI_KEYS:
             if key in definition:
-                violations += _find_uri_list_violations(
+                violations += uri_list_violations(
                     f"{entity_name}.{field_name}.{key}", definition[key]
                 )
-    return violations
-
-
-def find_concept_annotation_violations(
-    vocabularies_by_name: dict[str, list[dict[str, Any]]],
-) -> list[str]:
-    """Check that annotation URIs on each concept are well-formed, unique arrays."""
-    violations = []
-    for name, concepts in sorted(vocabularies_by_name.items()):
-        for concept in concepts:
-            for key in ANNOTATION_URI_KEYS:
-                if key in concept:
-                    violations += _find_uri_list_violations(
-                        f"{name}.{concept['identifier']}.{key}", concept[key]
-                    )
     return violations
 
 
@@ -527,18 +564,26 @@ def find_id_path_violations(
     return violations
 
 
-def _load_concept_scheme_identifiers() -> set[str]:
-    """Load the set of identifiers registered in concept-schemes.json."""
-    raw = files("mex.model.vocabularies").joinpath("concept-schemes.json")
-    schemes = json.loads(raw.read_text("utf-8"))
-    return {scheme["identifier"] for scheme in schemes}
-
-
 def _load_extension_definition() -> dict[str, Any]:
     """Load the extension/definition.json schema document."""
     raw = files("mex.model.extension").joinpath("definition.json")
     definition: dict[str, Any] = json.loads(raw.read_text("utf-8"))
     return definition
+
+
+def _load_concept_schemas() -> dict[str, dict[str, Any]]:
+    """Load `concept.json` and `concept-scheme.json`, keyed by normalized name.
+
+    These two describe the vocabulary files rather than extracted or merged
+    items, so they get the document-level checks but not the field-shape ones.
+    """
+    entities = files("mex.model.entities")
+    return {
+        name.replace("-", "_"): json.loads(
+            entities.joinpath(f"{name}.json").read_text("utf-8")
+        )
+        for name in ("concept", "concept-scheme")
+    }
 
 
 def _entity_name_from_file_stem(stem: str) -> str:
@@ -551,7 +596,7 @@ def _entity_name_from_file_stem(stem: str) -> str:
     return "".join(part.capitalize() for part in re.split(r"[-_]", bare))
 
 
-def _all_entity_schemas_by_file_stem() -> dict[str, dict[str, Any]]:
+def entity_schemas_by_file_stem() -> dict[str, dict[str, Any]]:
     """Combine extracted and merged schemas keyed by their actual file stem.
 
     `EXTRACTED_MODEL_JSON_BY_NAME` and `MERGED_MODEL_JSON_BY_NAME` both use
@@ -572,49 +617,55 @@ def _all_entity_schemas_by_file_stem() -> dict[str, dict[str, Any]]:
 
 
 def _collect_violations() -> list[str]:
-    """Run all schema-correctness checks against the real schema files."""
-    all_entities = _all_entity_schemas_by_file_stem()
-    concept_scheme_identifiers = _load_concept_scheme_identifiers()
+    """Run all entity and field checks against the real schema files."""
+    all_entities = entity_schemas_by_file_stem()
 
     violations: list[str] = []
     for name, schema in sorted(all_entities.items()):
         violations += find_field_validation_violations(name, schema)
         violations += find_annotation_uri_violations(name, schema)
+        violations += find_missing_pattern_example_violations(name, schema)
     for name, schema in sorted(MERGED_MODEL_JSON_BY_NAME.items()):
         violations += find_superseded_gate_violations(f"merged-{name}", schema)
     violations += find_extracted_merged_parity_violations(
         EXTRACTED_MODEL_JSON_BY_NAME, MERGED_MODEL_JSON_BY_NAME
     )
     violations += find_field_identity_violations(all_entities)
-    violations += find_unregistered_vocabulary_violations(
-        VOCABULARY_JSON_BY_NAME, concept_scheme_identifiers
-    )
-    violations += find_duplicate_concept_id_violations(VOCABULARY_JSON_BY_NAME)
-    violations += find_concept_annotation_violations(VOCABULARY_JSON_BY_NAME)
-    violations += find_unresolved_example_violations(
-        all_entities, VOCABULARY_JSON_BY_NAME
-    )
-    violations += find_unresolved_use_scheme_violations(
-        all_entities, VOCABULARY_JSON_BY_NAME
-    )
     violations += find_orphaned_field_violations(FIELD_JSON_BY_NAME, all_entities)
     field_names_by_entity: dict[str, set[str]] = {}
+    array_field_names_by_entity: dict[str, set[str]] = {}
     for stem, schema in all_entities.items():
-        field_names_by_entity.setdefault(
-            _entity_name_from_file_stem(stem), set()
-        ).update(schema.get("properties", {}))
+        entity_name = _entity_name_from_file_stem(stem)
+        properties = schema.get("properties", {})
+        field_names_by_entity.setdefault(entity_name, set()).update(properties)
+        array_field_names_by_entity.setdefault(entity_name, set()).update(
+            name
+            for name, definition in properties.items()
+            if definition.get("type") == "array"
+        )
     violations += find_missing_entity_label_violations(
         field_names_by_entity, I18N_PO_DATA_BY_LANGUAGE
     )
     violations += find_missing_translation_violations(
         field_names_by_entity, I18N_PO_DATA_BY_LANGUAGE
     )
+    violations += find_missing_plural_translation_violations(
+        array_field_names_by_entity, I18N_PO_DATA_BY_LANGUAGE
+    )
+    violations += find_misplaced_translation_violations(
+        field_names_by_entity, I18N_PO_DATA_BY_LANGUAGE
+    )
+    violations += find_malformed_msgid_violations(I18N_PO_DATA_BY_LANGUAGE)
     for name, schema in sorted(all_entities.items()):
+        violations += find_meta_schema_violations(name, schema)
+        violations += find_id_path_violations(name, "entities", schema)
+    for name, schema in sorted(_load_concept_schemas().items()):
         violations += find_meta_schema_violations(name, schema)
         violations += find_id_path_violations(name, "entities", schema)
     for name, schema in sorted(FIELD_JSON_BY_NAME.items()):
         violations += find_meta_schema_violations(f"fields/{name}", schema)
         violations += find_id_path_violations(name, "fields", schema)
+        violations += find_missing_pattern_example_violations(f"fields/{name}", schema)
     extension_definition = _load_extension_definition()
     violations += find_meta_schema_violations(
         "extension/definition", extension_definition
@@ -622,11 +673,14 @@ def _collect_violations() -> list[str]:
     violations += find_id_path_violations(
         "definition", "extension", extension_definition
     )
+    violations += find_missing_pattern_example_violations(
+        "extension/definition", extension_definition
+    )
     return violations
 
 
-def main() -> int:  # pragma: no cover -- thin CLI wrapper, exercised via pre-commit
-    """Run all schema-correctness checks and report the result."""
+def main() -> int:  # pragma: no cover
+    """Run all entity and field checks and report the result."""
     violations = _collect_violations()
     for violation in violations:
         print(violation, file=sys.stderr)  # noqa: T201

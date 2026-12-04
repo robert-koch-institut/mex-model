@@ -51,12 +51,18 @@ class Vocabulary:
 
 
 def _localized(value: Any, language: str = "en") -> str:  # noqa: ANN401
-    """Return the text of the given language from a possibly localized value."""
+    """Return the text of the given language from a possibly localized value.
+
+    A list of localized values, like a concept's `definition`, is joined by spaces.
+    """
+    if isinstance(value, list):
+        return " ".join(filter(None, (_localized(item, language) for item in value)))
     if isinstance(value, dict):
         return str(value.get(language) or next(iter(value.values()), ""))
     return str(value or "")
 
-def _collect_use_schemes(node: Any) -> set[str]:
+
+def _collect_use_schemes(node: Any) -> set[str]:  # noqa: ANN401
     """Collect all useScheme values recursively from a schema node."""
     schemes: set[str] = set()
 
@@ -87,10 +93,8 @@ def load_scheme_usage(entities_dir: Path) -> dict[str, list[str]]:
         for scheme in _collect_use_schemes(schema):
             usage.setdefault(scheme, set()).add(entity_name)
 
-    return {
-        scheme: sorted(entity_names)
-        for scheme, entity_names in usage.items()
-    }
+    return {scheme: sorted(entity_names) for scheme, entity_names in usage.items()}
+
 
 def _title_from_path(path: Path) -> str:
     """Derive a human-readable scheme title from a vocabulary filename."""
@@ -205,6 +209,7 @@ class MExVocabulariesDirective(SphinxDirective):
         items = [(source, self.lineno)] * len(lines)
         return (0, 0, self.lineno, statemachine.StringList(lines, items=items))
 
+
 class MExVocabularyListDirective(MExVocabulariesDirective):
     """Render an overview table of all concept schemes."""
 
@@ -256,6 +261,7 @@ class MExVocabularyListDirective(MExVocabulariesDirective):
             self.lineno,
         )
         return [table]
+
 
 def setup(app: Sphinx) -> dict[str, Any]:
     """Register the vocabularies directive."""

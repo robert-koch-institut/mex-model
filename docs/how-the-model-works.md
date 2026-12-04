@@ -11,7 +11,12 @@ The MEx metadata model is not confined to a single application, but constitutes 
 
 The following process diagram illustrates how these components relate within the overall MEx workflow:
 
-![MEx metadata generation BPMN 2.0 workflow](img/mex-metadata-generation.png "MEx metadata generation BPMN 2.0 workflow")
+```{figure} img/mex-metadata-generation.png
+:name: fig-mex-metadata-generation
+:alt: MEx metadata generation BPMN 2.0 workflow
+
+MEx metadata generation BPMN 2.0 workflow
+```
 
 ## namespaces & prefixes
 
@@ -39,12 +44,6 @@ The MEx metadata model is defined entirely as a set of [JSON Schema](https://jso
 The directory is divided into five subdirectories, each with a distinct role.
 
 These directories are not independent. Entities are linked to each other via properties using `$ref`. To link a vocabulary to a property, `useScheme` was defined as a custom-property. This and other properties that the JSON Schema format cannot express natively are defined in `mex/model/extension`.
-
-{figure} img/mex-metadata-generation.png
-:name: fig-mex-metadata-generation
-:alt: MEx metadata generation BPMN 2.0 workflow
-
-MEx metadata generation BPMN 2.0 workflow
 
 ### `mex/model/entities`
 
