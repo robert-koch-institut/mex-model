@@ -10,9 +10,6 @@
                     "belongsTo": {
                         "maxItems": 0
                     },
-                    "valueSet": {
-                        "maxItems": 0
-                    },
                     "datatypeInPrimarySource": {
                         "type": "null"
                     },
@@ -35,6 +32,9 @@
                         "maxItems": 0
                     },
                     "usedIn": {
+                        "maxItems": 0
+                    },
+                    "valueSet": {
                         "maxItems": 0
                     }
                 }
@@ -82,37 +82,6 @@
             "description": "The variable group that the described variable is part of. Used to group variables together, depending on how they are structured in the primary source.",
             "items": {
                 "$ref": "/mex/model/entities/merged-variable-group#/identifier"
-            },
-            "type": "array"
-        },
-        "valueSet": {
-            "closeMatch": [
-                "https://datapackage.org/profiles/2.0/tableschema.json#categories",
-                "http://hl7.org/fhir/valueSet"
-            ],
-            "default": [],
-            "description": "A value set specifies a predefined, finite set of permissible categorical values.",
-            "items": {
-                "$ref": "/mex/model/fields/category",
-                "examples": [
-                    {
-                        "value": "3"
-                    },
-                    {
-                        "label": "Akute Rhinopharyngitis",
-                        "language": "de",
-                        "value": "J00"
-                    },
-                    {
-                        "label": "Yes",
-                        "language": "en",
-                        "value": "1"
-                    },
-                    {
-                        "label": "No",
-                        "value": "2"
-                    }
-                ]
             },
             "type": "array"
         },
@@ -266,6 +235,37 @@
             "description": "The resource that the variable is used in.",
             "items": {
                 "$ref": "/mex/model/entities/merged-resource#/identifier"
+            },
+            "type": "array"
+        },
+        "valueSet": {
+            "closeMatch": [
+                "https://datapackage.org/profiles/2.0/tableschema.json#categories",
+                "http://hl7.org/fhir/valueSet"
+            ],
+            "default": [],
+            "description": "A value set specifies a predefined, finite set of permissible categorical values.",
+            "items": {
+                "$ref": "/mex/model/fields/category",
+                "examples": [
+                    {
+                        "value": "3"
+                    },
+                    {
+                        "label": "Akute Rhinopharyngitis",
+                        "language": "de",
+                        "value": "J00"
+                    },
+                    {
+                        "label": "Yes",
+                        "language": "en",
+                        "value": "1"
+                    },
+                    {
+                        "label": "No",
+                        "value": "2"
+                    }
+                ]
             },
             "type": "array"
         }

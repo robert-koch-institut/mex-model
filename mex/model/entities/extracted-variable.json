@@ -18,37 +18,6 @@
             },
             "type": "array"
         },
-        "valueSet": {
-            "closeMatch": [
-                "https://datapackage.org/profiles/2.0/tableschema.json#categories",
-                "http://hl7.org/fhir/valueSet"
-            ],
-            "default": [],
-            "description": "A value set specifies a predefined, finite set of permissible categorical values.",
-            "items": {
-                "$ref": "/mex/model/fields/category",
-                "examples": [
-                    {
-                        "value": "3"
-                    },
-                    {
-                        "label": "Akute Rhinopharyngitis",
-                        "language": "de",
-                        "value": "J00"
-                    },
-                    {
-                        "label": "Yes",
-                        "language": "en",
-                        "value": "1"
-                    },
-                    {
-                        "label": "No",
-                        "value": "2"
-                    }
-                ]
-            },
-            "type": "array"
-        },
         "datatypeInPrimarySource": {
             "description": "Datatype of the variable, as defined in the original primary source system.",
             "examples": [
@@ -196,6 +165,37 @@
                 "$ref": "/mex/model/entities/merged-resource#/identifier"
             },
             "minItems": 1,
+            "type": "array"
+        },
+        "valueSet": {
+            "closeMatch": [
+                "https://datapackage.org/profiles/2.0/tableschema.json#categories",
+                "http://hl7.org/fhir/valueSet"
+            ],
+            "default": [],
+            "description": "A value set specifies a predefined, finite set of permissible categorical values.",
+            "items": {
+                "$ref": "/mex/model/fields/category",
+                "examples": [
+                    {
+                        "value": "3"
+                    },
+                    {
+                        "label": "Akute Rhinopharyngitis",
+                        "language": "de",
+                        "value": "J00"
+                    },
+                    {
+                        "label": "Yes",
+                        "language": "en",
+                        "value": "1"
+                    },
+                    {
+                        "label": "No",
+                        "value": "2"
+                    }
+                ]
+            },
             "type": "array"
         }
     },
