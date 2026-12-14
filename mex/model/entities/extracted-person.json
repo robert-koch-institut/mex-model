@@ -113,7 +113,7 @@
             ],
             "maxLength": 1000,
             "minLength": 1,
-            "pattern": "^[^\\n\\r]+$",
+            "pattern": "^[^\\n\\r]+\\Z",
             "type": "string"
         },
         "isniId": {
