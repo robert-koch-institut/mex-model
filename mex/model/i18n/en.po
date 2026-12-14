@@ -1600,7 +1600,7 @@ msgid "usedIn.description"
 msgstr "Data source/data set from which the variable originates"
 
 msgctxt "Variable"
-msgid "categories.singular"
+msgid "valueSet.singular"
 msgid_plural "valueSet.plural"
 msgstr[0] "Value set"
 msgstr[1] "Value set"
