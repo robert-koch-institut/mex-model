@@ -10,7 +10,7 @@
                     "belongsTo": {
                         "maxItems": 0
                     },
-                    "categories": {
+                    "valueSet": {
                         "maxItems": 0
                     },
                     "datatypeInPrimarySource": {
@@ -85,12 +85,13 @@
             },
             "type": "array"
         },
-        "categories": {
+        "valueSet": {
             "closeMatch": [
-                "https://datapackage.org/profiles/2.0/tableschema.json#categories"
+                "https://datapackage.org/profiles/2.0/tableschema.json#categories",
+                "http://hl7.org/fhir/valueSet"
             ],
             "default": [],
-            "description": "A set of predefined categories that serve as possible values for the variable.",
+            "description": "A value set specifies a predefined, finite set of permissible categorical values.",
             "items": {
                 "$ref": "/mex/model/fields/category",
                 "examples": [

@@ -40,7 +40,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### extracted- and merged-variable.json
 
 - add properties:
-  - `categories`
   - `datatypeInPrimarySource` *required*
   - `datatypeStandardized`
   - `propertyURL`
@@ -52,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `codingSystem`
   - `dataType`
   - `label` (required)
+
+- change properties:
   - `valueSet`
 
 #### po files
@@ -60,34 +61,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.1.0
 
-#### extracted- and merged-variable-group.json
-
-- add properties:
-  - `keyword`
-  - `title` *required*
-
-- delete properties:
-  - `label` *required*
-
-- rename properties:
-  - `containedBy` (old) to `usedIn` (new) *required* in order to harmonize with `Variable.usedIn`
-
-#### extracted- and merged-variable.json
-
-- add properties:
-  - `categories`
-  - `datatypeInPrimarySource` *required*
-  - `datatypeStandardized`
-  - `propertyURL`
-  - `surveyInstrument`
-  - `technicalName` *required*
-  - `title`
-
-- delete properties:
-  - `codingSystem`
-  - `dataType`
-  - `label` (required)
-  - `valueSet`
 
 #### po files
 
