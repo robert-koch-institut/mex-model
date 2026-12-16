@@ -9,8 +9,8 @@
                 "en": "Character string"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-1",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-1",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "string",
             "en": "string"
@@ -26,8 +26,8 @@
                 "en": "Boolean value"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-2",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-2",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "boolean",
             "en": "boolean"
@@ -43,8 +43,8 @@
                 "en": "Integer"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-3",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-3",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "integer",
             "en": "integer"
@@ -60,8 +60,8 @@
                 "en": "Decimal number"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-4",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-4",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "decimal",
             "en": "decimal"
@@ -77,8 +77,8 @@
                 "en": "32-bit floating-point number"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-5",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-5",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "float",
             "en": "float"
@@ -94,8 +94,8 @@
                 "en": "64-bit floating-point number"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-6",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-6",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "double",
             "en": "double"
@@ -111,8 +111,8 @@
                 "en": "Date"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-7",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-7",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "date",
             "en": "date"
@@ -128,8 +128,8 @@
                 "en": "Time of day"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-8",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-8",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "time",
             "en": "time"
@@ -145,8 +145,8 @@
                 "en": "Date and time"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-9",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-9",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "dateTime",
             "en": "dateTime"
@@ -162,8 +162,8 @@
                 "en": "Calendar year"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-10",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-10",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "gYear",
             "en": "gYear"
@@ -179,8 +179,8 @@
                 "en": "Calendar month"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-11",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-11",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "gMonth",
             "en": "gMonth"
@@ -196,8 +196,8 @@
                 "en": "Day of the month"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-12",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-12",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "gDay",
             "en": "gDay"
@@ -213,8 +213,8 @@
                 "en": "Calendar month and day of the month"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-13",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-13",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "gMonthDay",
             "en": "gMonthDay"
@@ -230,8 +230,8 @@
                 "en": "Calendar year and month"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-14",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-14",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "gYearMonth",
             "en": "gYearMonth"
@@ -247,8 +247,8 @@
                 "en": "General duration"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-15",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-15",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "duration",
             "en": "duration"
@@ -264,8 +264,8 @@
                 "en": "Calendar duration in years and months"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-16",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-16",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "yearMonthDuration",
             "en": "yearMonthDuration"
@@ -281,8 +281,8 @@
                 "en": "Duration in days, hours, minutes, and seconds"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-17",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-17",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "dayTimeDuration",
             "en": "dayTimeDuration"
@@ -298,8 +298,8 @@
                 "en": "URI or IRI reference"
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-18",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-18",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "anyURI",
             "en": "anyURI"
@@ -312,8 +312,8 @@
                 "en": "The variable’s datatype is not specified in further detail."
             }
         ],
-        "identifier": "https://example.org/datatype-standardized-19",
-        "inScheme": "https://example.org/datatype-standardized",
+        "identifier": "https://mex.rki.de/item/datatype-standardized-19",
+        "inScheme": "https://mex.rki.de/item/datatype-standardized",
         "prefLabel": {
             "de": "Nicht spezifiziert",
             "en": "Not specified"
