@@ -51,7 +51,7 @@ repos:
       name: entity checks
       entry: uv run python scripts/check_entities.py
       language: system
-      files: ^mex/model/(entities|fields|vocabularies|extension)/.*\.json$
+      files: ^mex/model/((entities|fields|vocabularies|extension)/.*\.json|config/.*\.yaml|i18n/.*\.po)$
       pass_filenames: false
     - id: vocabulary-checks
       name: vocabulary checks
