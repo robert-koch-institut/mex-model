@@ -6,7 +6,6 @@
                 "en": "Third-party funded projects are co-financed by funding agencies. These financial resources (third-party funds) are raised by the research institutions from third parties in addition to the current budget funds (provided by the federal government). They are made available for a limited period of time to support research and development as well as young scientists."
             }
         ],
-        "entityType": "Concept",
         "identifier": "https://mex.rki.de/item/activity-type-1",
         "inScheme": "https://mex.rki.de/item/activity-type",
         "prefLabel": {
@@ -21,7 +20,6 @@
                 "en": "Project or endeavor financed with RKI budget (provided by the federal government)."
             }
         ],
-        "entityType": "Concept",
         "identifier": "https://mex.rki.de/item/activity-type-3",
         "inScheme": "https://mex.rki.de/item/activity-type",
         "prefLabel": {

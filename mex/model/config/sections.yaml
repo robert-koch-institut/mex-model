@@ -1,0 +1,349 @@
+# Ordered groups of fields ("sections") per entity, used to lay out record pages.
+# Labels live in mex/model/i18n/*.po under the msgid `<section id>.section`,
+# scoped with `msgctxt "<Entity>"` where an entity needs a different label.
+
+AccessPlatform:
+  - id: general
+    fields:
+      - title
+      - alternativeTitle
+      - description
+  - id: technical
+    fields:
+      - technicalAccessibility
+      - endpointType
+      - endpointURL
+      - endpointDescription
+      - landingPage
+  - id: contact
+    fields:
+      - contact
+      - unitInCharge
+Activity:
+  - id: general
+    fields:
+      - alternativeTitle
+      - activityType
+      - abstract
+      - title
+  - id: creators
+    fields:
+      - involvedPerson
+      - responsibleUnit
+      - involvedUnit
+  - id: description
+    fields:
+      - start
+      - end
+      - theme
+  - id: partners
+    fields:
+      - externalAssociate
+      - funderOrCommissioner
+      - fundingProgram
+  - id: publication
+    fields:
+      - publication
+      - documentation
+      - website
+  - id: relatedResources
+    fields:
+      - isPartOfActivity
+      - succeeds
+      - relatedActivity
+  - id: contact
+    fields:
+      - contact
+BibliographicResource:
+  - id: general
+    fields:
+      - alternativeTitle
+      - language
+      - abstract
+      - bibliographicResourceType
+      - issued
+      - title
+  - id: creators
+    fields:
+      - creator
+      - contributingUnit
+  - id: keywords
+    fields:
+      - keyword
+  - id: titleProper
+    fields:
+      - journal
+      - issue
+      - volume
+      - titleOfBook
+      - subtitle
+      - titleOfSeries
+      - volumeOfSeries
+      - section
+  - id: imprint
+    fields:
+      - publisher
+      - publicationPlace
+      - publicationYear
+      - edition
+      - pages
+      - isbnIssn
+  - id: editor
+    fields:
+      - editor
+      - editorOfSeries
+  - id: access
+    fields:
+      - accessRestriction
+      - doi
+      - alternateIdentifier
+      - repositoryURL
+      - license
+  - id: files
+    fields:
+      - distribution
+Consent:
+  - id: general
+    fields:
+      - hasConsentType
+      - hasConsentStatus
+      - isIndicatedAtTime
+      - hasDataSubject
+ContactPoint:
+  - id: contact
+    fields:
+      - email
+Distribution:
+  - id: general
+    fields:
+      - title
+      - mediaType
+      - issued
+      - modified
+  - id: access
+    fields:
+      - accessRestriction
+      - license
+      - accessURL
+      - downloadURL
+      - accessService
+Location:
+  - id: general
+    fields:
+      - name
+  - id: identifiers
+    fields:
+      - geoNamesId
+      - wikidataId
+Organization:
+  - id: general
+    fields:
+      - officialName
+      - shortName
+      - alternativeName
+      - country
+  - id: identifiers
+    fields:
+      - rorId
+      - gndId
+      - isniId
+      - geprisId
+      - viafId
+      - wikidataId
+OrganizationalUnit:
+  - id: general
+    fields:
+      - name
+      - shortName
+      - alternativeName
+  - id: structure
+    fields:
+      - parentUnit
+      - unitOf
+  - id: contact
+    fields:
+      - email
+      - website
+Person:
+  - id: general
+    fields:
+      - fullName
+      - givenName
+      - familyName
+  - id: affiliation
+    fields:
+      - affiliation
+      - memberOf
+  - id: contact
+    fields:
+      - email
+  - id: identifiers
+    fields:
+      - orcidId
+      - isniId
+PrimarySource:
+  - id: general
+    fields:
+      - title
+      - alternativeTitle
+      - description
+      - version
+      - locatedAt
+  - id: creators
+    fields:
+      - unitInCharge
+      - contributor
+  - id: publication
+    fields:
+      - documentation
+  - id: contact
+    fields:
+      - contact
+Resource:
+  - id: general
+    fields:
+      - resourceTypeSpecific
+      - resourceTypeGeneral
+      - created
+      - alternativeTitle
+      - description
+      - language
+      - modified
+      - meshId
+      - loincId
+      - icd10code
+      - title
+  - id: creators
+    fields:
+      - creator
+      - unitInCharge
+      - contributor
+      - contributingUnit
+      - externalPartner
+  - id: keywords
+    fields:
+      - theme
+      - healthCategory
+      - keyword
+  - id: coverage
+    fields:
+      - temporal
+      - start
+      - end
+      - spatial
+      - minTypicalAge
+      - maxTypicalAge
+      - populationCoverage
+      - sizeOfDataBasis
+      - numberOfRecords
+      - numberOfUniqueIndividuals
+  - id: legal
+    fields:
+      - hasLegalBasis
+      - hasPurpose
+      - hasPurposeDescription
+      - provenance
+      - hasPersonalData
+      - source
+  - id: processing
+    fields:
+      - resourceCreationMethod
+      - accrualPeriodicity
+      - anonymizationPseudonymization
+      - instrumentToolOrApparatus
+  - id: quality
+    fields:
+      - conformsTo
+      - qualityInformation
+      - hasCodeValues
+      - hasCodingSystem
+      - analytics
+      - sample
+  - id: methodology
+    fields:
+      - method
+      - methodDescription
+  - id: publication
+    fields:
+      - publication
+      - documentation
+  - id: generatedBy
+    fields:
+      - wasGeneratedBy
+  - id: relatedResources
+    fields:
+      - isPartOf
+      - relatedResource
+  - id: datasetSeries
+    fields:
+      - inSeries
+      - inSeriesFirstResource
+      - inSeriesLastResource
+  - id: contact
+    fields:
+      - contact
+  - id: access
+    fields:
+      - accessRestriction
+      - doi
+      - landingPage
+      - license
+      - rights
+  - id: files
+    fields:
+      - distribution
+ResourceSeries:
+  - id: general
+    fields:
+      - title
+      - alternativeTitle
+      - description
+  - id: keywords
+    fields:
+      - keyword
+  - id: coverage
+    fields:
+      - start
+      - end
+      - spatial
+  - id: processing
+    fields:
+      - accrualPeriodicity
+  - id: legal
+    fields:
+      - hasLegalBasis
+  - id: publication
+    fields:
+      - publisher
+      - documentation
+  - id: access
+    fields:
+      - accessPlatform
+  - id: contact
+    fields:
+      - contact
+Variable:
+  - id: general
+    fields:
+      - title
+      - technicalName
+      - description
+      - datatypeInPrimarySource
+      - datatypeStandardized
+      - surveyInstrument
+  - id: values
+    fields:
+      - valueSet
+      - propertyURL
+  - id: relatedResources
+    fields:
+      - belongsTo
+      - usedIn
+VariableGroup:
+  - id: general
+    fields:
+      - title
+      - keyword
+  - id: relatedResources
+    fields:
+      - usedIn

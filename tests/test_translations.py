@@ -1,11 +1,12 @@
 from collections.abc import Mapping
 
 import pytest
-from check_schemas import (
+from check_entities import (
     find_malformed_msgid_violations,
     find_misplaced_translation_violations,
     find_missing_entity_label_violations,
     find_missing_plural_translation_violations,
+    find_missing_section_translation_violations,
     find_missing_translation_violations,
 )
 
@@ -320,6 +321,23 @@ def test_missing_entity_label_violations_are_detected(
             [],
             id="context-free-msgid-is-ignored",
         ),
+        pytest.param(
+            {"Resource": {"keyword"}},
+            {"en": 'msgctxt "Resource"\nmsgid "keywords.section"\nmsgstr "Topics"\n'},
+            [],
+            id="section-on-context-entity",
+        ),
+        pytest.param(
+            {"Activity": {"title"}},
+            {"en": 'msgctxt "Activity"\nmsgid "keywords.section"\nmsgstr "Topics"\n'},
+            [
+                (
+                    "en: msgctxt 'Activity' has msgid 'keywords.section' "
+                    "but Activity has no section keywords"
+                )
+            ],
+            id="section-not-on-context-entity",
+        ),
     ],
 )
 def test_misplaced_translation_violations_are_detected(
@@ -328,7 +346,7 @@ def test_misplaced_translation_violations_are_detected(
     expected: list[str],
 ) -> None:
     violations = find_misplaced_translation_violations(
-        field_names_by_entity, po_data_by_language
+        field_names_by_entity, po_data_by_language, {"Resource": {"keywords"}}
     )
     assert violations == expected
 
@@ -385,10 +403,55 @@ def test_misplaced_translation_violations_are_detected(
             ],
             id="msgid-plural-on-non-singular",
         ),
+        pytest.param(
+            {"en": 'msgid "general.section"\nmsgstr "General"\n'},
+            [],
+            id="section-suffix",
+        ),
     ],
 )
 def test_malformed_msgid_violations_are_detected(
     po_data_by_language: dict[str, str], expected: list[str]
 ) -> None:
     violations = find_malformed_msgid_violations(po_data_by_language)
+    assert violations == expected
+
+
+@pytest.mark.parametrize(
+    ("section_ids_by_entity", "po_data_by_language", "expected"),
+    [
+        pytest.param(
+            {"Resource": {"general"}},
+            {"en": 'msgid "general.section"\nmsgstr "General"\n'},
+            [],
+            id="context-free-label",
+        ),
+        pytest.param(
+            {"Resource": {"keywords"}},
+            {"en": 'msgctxt "Resource"\nmsgid "keywords.section"\nmsgstr "Topics"\n'},
+            [],
+            id="own-context-label",
+        ),
+        pytest.param(
+            {"Resource": {"keywords"}},
+            {"en": 'msgctxt "Activity"\nmsgid "keywords.section"\nmsgstr "Topics"\n'},
+            ["en: no translation found for Resource section keywords"],
+            id="ignores-other-entities-context",
+        ),
+        pytest.param(
+            {"Resource": {"general"}},
+            {"en": 'msgid "general.section"\nmsgstr ""\n'},
+            ["en: no translation found for Resource section general"],
+            id="empty-label",
+        ),
+    ],
+)
+def test_missing_section_translation_violations_are_detected(
+    section_ids_by_entity: Mapping[str, set[str]],
+    po_data_by_language: dict[str, str],
+    expected: list[str],
+) -> None:
+    violations = find_missing_section_translation_violations(
+        section_ids_by_entity, po_data_by_language
+    )
     assert violations == expected

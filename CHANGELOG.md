@@ -17,11 +17,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   both `minItems` and a `default` set
 - extend `schema-checks` annotation validation: flag `closeMatch` and `exactMatch`
   values that are not arrays, on entity properties and vocabulary concepts
-
+- new `vocabulary-checks` to validate concepts and concept-schemes
 - add missing `.description` translations for 25 entity fields in `de.po` and `en.po`
 - add missing `msgid_plural` forms for all array fields in `de.po` and `en.po`
 - schema checks now flag msgids scoped to an unknown entity or to an entity that lacks
   the field
+- add examples for `geoNamesId` in `extracted-location` and `merged-location`
+  and for `useScheme` in the extension definition
+- schema checks now require string fields with a regex `pattern` to have
+  `examples` that match that pattern
+- add `config/sections.yaml`, with the ordered field sections for every entity type
+- add `<id>.section` labels for all sections to `de.po` and `en.po`
+- entity checks now validate `sections.yaml` against the entity fields and require a
+  label for every section
 
 ### Changes
 
@@ -55,17 +63,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - change properties:
   - `valueSet`
 
-#### po files
-
-- adapted translations according to the declared changes made in mex/model/entities
+#### general changes
 
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.1.0
-
-
-#### po files
-
 - adapted translations according to the declared changes made in mex/model/entities
-
+- BREAKING: `concept.json` and `concept-scheme.json` now describe the vocabulary
+  files as they are actually written:
+  - `prefLabel`: an object with `de` and `en` (both required)
+  - `note` and every `altLabel` and `definition` item: an object with `de` and/or `en`
+  - concept scheme `label`: a string, now required
+  - concept scheme `description`: an object with `de` and/or `en`
+- split `scripts/check_schemas.py` into entity and vocabulary checks
 - schema checks now require both a label and a description for every field and language
 - merge translations that are identical for every entity into one context-free
   entry in `de.po` and `en.po`, and drop scoped entries that repeat the fallback
@@ -78,8 +86,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- remove the stray `entityType` key from `activity-type-1` and `activity-type-3`
+
 ### Fixed
 
+- fix the health-activity code of `resource-creation-method-7`: `MODELS_SIMULATION`
+  does not exist in the EU vocabulary, the published code is `MODELS_SIMULATIONS`
+- turn the health-category description in `concept-schemes.json` into a `de`/`en`
+  object like every other scheme
 - fix `isbnIssn` label being scoped to `Activity` instead of `BibliographicResource`
 - fix missing english label for `Activity.publication`
 - fix wrong `msgid_plural` for `instrumentToolOrApparatus` and `Location.name`

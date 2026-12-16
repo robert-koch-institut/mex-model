@@ -1,9 +1,10 @@
 from typing import Any
 
 import pytest
-from check_schemas import (
+from check_entities import (
     find_annotation_uri_violations,
     find_field_validation_violations,
+    find_missing_pattern_example_violations,
     find_orphaned_field_violations,
     find_superseded_gate_violations,
 )
@@ -280,3 +281,67 @@ def test_annotation_uri_violations_are_detected(
     schema: dict[str, Any], expected: list[str]
 ) -> None:
     assert find_annotation_uri_violations("dummy", schema) == expected
+
+
+@pytest.mark.parametrize(
+    ("schema", "expected"),
+    [
+        pytest.param(
+            {"properties": {"foo": {"type": "string", "pattern": "^[0-9]+$"}}},
+            ["dummy.properties.foo: has a pattern but no examples"],
+            id="pattern-without-examples",
+        ),
+        pytest.param(
+            {
+                "properties": {
+                    "foo": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "pattern": "^[0-9]+$",
+                            "examples": [],
+                        },
+                    }
+                }
+            },
+            ["dummy.properties.foo.items: has a pattern but no examples"],
+            id="nested-pattern-with-empty-examples",
+        ),
+        pytest.param(
+            {
+                "properties": {
+                    "foo": {
+                        "type": "string",
+                        "pattern": "^[0-9]+$",
+                        "examples": ["123", "abc"],
+                    }
+                }
+            },
+            ["dummy.properties.foo: example 'abc' does not match pattern"],
+            id="example-not-matching-pattern",
+        ),
+        pytest.param(
+            {
+                "properties": {
+                    "foo": {
+                        "anyOf": [
+                            {"type": "string", "pattern": "^a$", "examples": ["a"]},
+                            {"type": "null"},
+                        ]
+                    }
+                }
+            },
+            [],
+            id="valid-pattern-with-examples",
+        ),
+        pytest.param(
+            {"properties": {"foo": {"type": "string"}}},
+            [],
+            id="string-without-pattern-needs-no-examples",
+        ),
+    ],
+)
+def test_missing_pattern_example_violations_are_detected(
+    schema: dict[str, Any], expected: list[str]
+) -> None:
+    assert find_missing_pattern_example_violations("dummy", schema) == expected

@@ -182,7 +182,7 @@
             }
         ],
         "exactMatch": [
-            "https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/MODELS_SIMULATION"
+            "https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/MODELS_SIMULATIONS"
         ],
         "identifier": "https://mex.rki.de/item/resource-creation-method-7",
         "inScheme": "https://mex.rki.de/item/resource-creation-method",
