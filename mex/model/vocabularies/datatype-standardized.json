@@ -1,13 +1,13 @@
 [
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#string"
-        ],
         "definition": [
             {
                 "de": "Zeichenkette",
                 "en": "Character string"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#string"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-1",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -17,14 +17,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#boolean"
-        ],
         "definition": [
             {
                 "de": "Wahrheitswert",
                 "en": "Boolean value"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#boolean"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-2",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -34,14 +34,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#integer"
-        ],
         "definition": [
             {
                 "de": "Ganze Zahl",
                 "en": "Integer"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#integer"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-3",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -51,14 +51,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#decimal"
-        ],
         "definition": [
             {
                 "de": "Dezimalzahl",
                 "en": "Decimal number"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#decimal"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-4",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -68,14 +68,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#float"
-        ],
         "definition": [
             {
                 "de": "32-Bit-Gleitkommazahl",
                 "en": "32-bit floating-point number"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#float"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-5",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -85,14 +85,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#double"
-        ],
         "definition": [
             {
                 "de": "64-Bit-Gleitkommazahl",
                 "en": "64-bit floating-point number"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#double"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-6",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -102,14 +102,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#date"
-        ],
         "definition": [
             {
                 "de": "Datum",
                 "en": "Date"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#date"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-7",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -119,14 +119,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#time"
-        ],
         "definition": [
             {
                 "de": "Uhrzeit",
                 "en": "Time of day"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#time"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-8",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -136,14 +136,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#dateTime"
-        ],
         "definition": [
             {
                 "de": "Datum und Uhrzeit",
                 "en": "Date and time"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#dateTime"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-9",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -153,14 +153,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#gYear"
-        ],
         "definition": [
             {
                 "de": "Kalenderjahr",
                 "en": "Calendar year"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#gYear"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-10",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -170,14 +170,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#gMonth"
-        ],
         "definition": [
             {
                 "de": "Kalendermonat",
                 "en": "Calendar month"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#gMonth"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-11",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -187,14 +187,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#gDay"
-        ],
         "definition": [
             {
                 "de": "Tag des Monats",
                 "en": "Day of the month"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#gDay"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-12",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -204,14 +204,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#gMonthDay"
-        ],
         "definition": [
             {
                 "de": "Kalendermonat und Tag des Monats",
                 "en": "Calendar month and day of the month"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#gMonthDay"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-13",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -221,14 +221,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#gYearMonth"
-        ],
         "definition": [
             {
                 "de": "Kalenderjahr und -monat",
                 "en": "Calendar year and month"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#gYearMonth"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-14",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -238,14 +238,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#duration"
-        ],
         "definition": [
             {
                 "de": "Allgemeine Zeitspanne",
                 "en": "General duration"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#duration"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-15",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -255,14 +255,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#yearMonthDuration"
-        ],
         "definition": [
             {
                 "de": "Kalendarische Zeitspanne in Jahren und Monaten",
                 "en": "Calendar duration in years and months"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#yearMonthDuration"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-16",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -272,14 +272,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#dayTimeDuration"
-        ],
         "definition": [
             {
                 "de": "Zeitspanne in Tagen, Stunden, Minuten und Sekunden",
                 "en": "Duration in days, hours, minutes, and seconds"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#dayTimeDuration"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-17",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
@@ -289,14 +289,14 @@
         }
     },
     {
-        "exactMatch": [
-            "http://www.w3.org/2001/XMLSchema#anyURI"
-        ],
         "definition": [
             {
                 "de": "URI- oder IRI-Referenz",
                 "en": "URI or IRI reference"
             }
+        ],
+        "exactMatch": [
+            "http://www.w3.org/2001/XMLSchema#anyURI"
         ],
         "identifier": "https://mex.rki.de/item/datatype-standardized-18",
         "inScheme": "https://mex.rki.de/item/datatype-standardized",
