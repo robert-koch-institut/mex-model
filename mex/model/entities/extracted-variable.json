@@ -94,7 +94,7 @@
             "anyOf": [
                 {
                     "examples": [
-                        "https://hello-world.org",
+                        "https://loinc.org/738-5",
                         "http://purl.bioontology.org/ontology/ICD10"
                     ],
                     "pattern": "^(?:(?:[^:/?#]+):)?(?://(?:[^/?#]*))?(?:[^?#]*)(?:\\?(?:[^#]*))?(?:#(?:.*))?$",
