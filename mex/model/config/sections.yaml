@@ -2,6 +2,23 @@
 # Labels live in mex/model/i18n/*.po under the msgid `<section id>.section`,
 # scoped with `msgctxt "<Entity>"` where an entity needs a different label.
 
+AccessPlatform:
+  - id: general
+    fields:
+      - title
+      - alternativeTitle
+      - description
+  - id: technical
+    fields:
+      - technicalAccessibility
+      - endpointType
+      - endpointURL
+      - endpointDescription
+      - landingPage
+  - id: contact
+    fields:
+      - contact
+      - unitInCharge
 Activity:
   - id: general
     fields:
@@ -85,6 +102,103 @@ BibliographicResource:
   - id: files
     fields:
       - distribution
+Consent:
+  - id: general
+    fields:
+      - hasConsentType
+      - hasConsentStatus
+      - isIndicatedAtTime
+      - hasDataSubject
+ContactPoint:
+  - id: contact
+    fields:
+      - email
+Distribution:
+  - id: general
+    fields:
+      - title
+      - mediaType
+      - issued
+      - modified
+  - id: access
+    fields:
+      - accessRestriction
+      - license
+      - accessURL
+      - downloadURL
+      - accessService
+Location:
+  - id: general
+    fields:
+      - name
+  - id: identifiers
+    fields:
+      - geoNamesId
+      - wikidataId
+Organization:
+  - id: general
+    fields:
+      - officialName
+      - shortName
+      - alternativeName
+      - country
+  - id: identifiers
+    fields:
+      - rorId
+      - gndId
+      - isniId
+      - geprisId
+      - viafId
+      - wikidataId
+OrganizationalUnit:
+  - id: general
+    fields:
+      - name
+      - shortName
+      - alternativeName
+  - id: structure
+    fields:
+      - parentUnit
+      - unitOf
+  - id: contact
+    fields:
+      - email
+      - website
+Person:
+  - id: general
+    fields:
+      - fullName
+      - givenName
+      - familyName
+  - id: affiliation
+    fields:
+      - affiliation
+      - memberOf
+  - id: contact
+    fields:
+      - email
+  - id: identifiers
+    fields:
+      - orcidId
+      - isniId
+PrimarySource:
+  - id: general
+    fields:
+      - title
+      - alternativeTitle
+      - description
+      - version
+      - locatedAt
+  - id: creators
+    fields:
+      - unitInCharge
+      - contributor
+  - id: publication
+    fields:
+      - documentation
+  - id: contact
+    fields:
+      - contact
 Resource:
   - id: general
     fields:
@@ -178,3 +292,54 @@ Resource:
   - id: files
     fields:
       - distribution
+ResourceSeries:
+  - id: general
+    fields:
+      - title
+      - alternativeTitle
+      - description
+  - id: keywords
+    fields:
+      - keyword
+  - id: coverage
+    fields:
+      - start
+      - end
+      - spatial
+  - id: processing
+    fields:
+      - accrualPeriodicity
+  - id: legal
+    fields:
+      - hasLegalBasis
+  - id: publication
+    fields:
+      - publisher
+      - documentation
+  - id: access
+    fields:
+      - accessPlatform
+  - id: contact
+    fields:
+      - contact
+Variable:
+  - id: general
+    fields:
+      - label
+      - description
+      - dataType
+  - id: values
+    fields:
+      - valueSet
+      - codingSystem
+  - id: relatedResources
+    fields:
+      - belongsTo
+      - usedIn
+VariableGroup:
+  - id: general
+    fields:
+      - label
+  - id: relatedResources
+    fields:
+      - containedBy
