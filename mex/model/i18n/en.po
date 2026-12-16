@@ -25,6 +25,9 @@ msgctxt "BibliographicResource"
 msgid "abstract.description"
 msgstr "Short summary of the content"
 
+msgid "access.section"
+msgstr "Access & Usage Rights"
+
 msgid "accessPlatform.singular"
 msgid_plural "accessPlatform.plural"
 msgstr[0] "Access platform"
@@ -230,6 +233,9 @@ msgctxt "Resource"
 msgid "contact.description"
 msgstr "Contact for the data source/data set"
 
+msgid "contact.section"
+msgstr "Contact"
+
 msgctxt "VariableGroup"
 msgid "containedBy.singular"
 msgid_plural "containedBy.plural"
@@ -283,6 +289,9 @@ msgctxt "Organization"
 msgid "country.description"
 msgstr "Country, in which the organization is based"
 
+msgid "coverage.section"
+msgstr "Data Representation & Coverage"
+
 msgctxt "Resource"
 msgid "created.singular"
 msgstr "Created"
@@ -306,6 +315,16 @@ msgstr "Author(s) of the publication"
 msgctxt "Resource"
 msgid "creator.description"
 msgstr "Person who compiled the data; creator of the dataset"
+
+msgid "creators.section"
+msgstr "Creators & Contributors"
+
+msgctxt "BibliographicResource"
+msgid "creators.section"
+msgstr "Creators"
+
+msgid "datasetSeries.section"
+msgstr "Dataset Series"
 
 msgctxt "Variable"
 msgid "dataType.singular"
@@ -341,6 +360,9 @@ msgstr "Domain-specific description of the variable"
 msgctxt "ResourceSeries"
 msgid "description.description"
 msgstr "Brief description of the nature of the collection"
+
+msgid "description.section"
+msgstr "Description"
 
 msgid "distribution.singular"
 msgid_plural "distribution.plural"
@@ -414,6 +436,9 @@ msgstr[1] "Editors"
 msgctxt "BibliographicResource"
 msgid "editor.description"
 msgstr "Editor of the publication"
+
+msgid "editor.section"
+msgstr "Editor"
 
 msgctxt "BibliographicResource"
 msgid "editorOfSeries.singular"
@@ -532,6 +557,9 @@ msgctxt "Person"
 msgid "familyName.description"
 msgstr "Family name of the person"
 
+msgid "files.section"
+msgstr "Files"
+
 msgctxt "Person"
 msgid "fullName.singular"
 msgid_plural "fullName.plural"
@@ -565,6 +593,12 @@ msgstr[1] "Funding programs"
 msgctxt "Activity"
 msgid "fundingProgram.description"
 msgstr "Funding program, e.g. Horizon Europe"
+
+msgid "general.section"
+msgstr "General"
+
+msgid "generatedBy.section"
+msgstr "Related Projects"
 
 msgctxt "Location"
 msgid "geoNamesId.singular"
@@ -751,6 +785,9 @@ msgid "identifierInPrimarySource.description"
 msgstr ""
 "Used to identify the metadata object in the original data storage (primary system)"
 
+msgid "imprint.section"
+msgstr "Imprint"
+
 msgctxt "Resource"
 msgid "inSeries.singular"
 msgid_plural "inSeries.plural"
@@ -902,6 +939,13 @@ msgctxt "ResourceSeries"
 msgid "keyword.description"
 msgstr "Keywords describing the collection"
 
+msgid "keywords.section"
+msgstr "Keywords"
+
+msgctxt "Resource"
+msgid "keywords.section"
+msgstr "Theme & Keywords"
+
 msgid "label.singular"
 msgid_plural "label.plural"
 msgstr[0] "Label"
@@ -940,6 +984,9 @@ msgstr[1] "Languages"
 
 msgid "language.description"
 msgstr "Language used in the data"
+
+msgid "legal.section"
+msgstr "Legal Basis & Data Provenance"
 
 msgid "license.singular"
 msgstr "License"
@@ -1031,6 +1078,9 @@ msgid "methodDescription.description"
 msgstr ""
 "Description of the method used in the collection, analysis, observation or processing "
 "of the data"
+
+msgid "methodology.section"
+msgstr "Methodology"
 
 msgctxt "Resource"
 msgid "minTypicalAge.singular"
@@ -1130,6 +1180,9 @@ msgctxt "OrganizationalUnit"
 msgid "parentUnit.description"
 msgstr "Next higher-level organizational unit"
 
+msgid "partners.section"
+msgstr "Partners & Funding"
+
 msgctxt "Resource"
 msgid "populationCoverage.singular"
 msgid_plural "populationCoverage.plural"
@@ -1141,6 +1194,9 @@ msgid "populationCoverage.description"
 msgstr ""
 "Indication of which part or group of the population is the subject of the data "
 "collection, e.g. infants aged 1 to 3 years or patients with type 2 diabetes"
+
+msgid "processing.section"
+msgstr "Data Collection & Processing"
 
 msgctxt "Resource"
 msgid "provenance.singular"
@@ -1166,6 +1222,9 @@ msgstr "Publication(s) associated with the project/endeavor"
 msgctxt "Resource"
 msgid "publication.description"
 msgstr "Publication related to the data"
+
+msgid "publication.section"
+msgstr "Related Publications & Further Documentation"
 
 msgctxt "BibliographicResource"
 msgid "publicationPlace.singular"
@@ -1215,6 +1274,9 @@ msgctxt "ResourceSeries"
 msgid "publisher.description"
 msgstr "Responsible party for making available/providing the collection"
 
+msgid "quality.section"
+msgstr "Standards & Quality"
+
 msgctxt "Resource"
 msgid "qualityInformation.singular"
 msgid_plural "qualityInformation.plural"
@@ -1257,6 +1319,9 @@ msgctxt "Resource"
 msgid "relatedResource.description"
 msgstr ""
 "Other data sources or datasets, that are somehow related to the resource described"
+
+msgid "relatedResources.section"
+msgstr "Related Resources"
 
 msgctxt "BibliographicResource"
 msgid "repositoryURL.singular"
@@ -1555,6 +1620,9 @@ msgstr[1] "Titles of series"
 msgctxt "BibliographicResource"
 msgid "titleOfSeries.description"
 msgstr "Title of the book series that the book belongs to"
+
+msgid "titleProper.section"
+msgstr "Title Proper"
 
 msgid "unitInCharge.singular"
 msgid_plural "unitInCharge.plural"

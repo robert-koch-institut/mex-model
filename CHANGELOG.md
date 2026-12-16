@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and for `useScheme` in the extension definition
 - schema checks now require string fields with a regex `pattern` to have
   `examples` that match that pattern
+- add `config/sections.yaml`, the ordered field sections for `Activity`,
+  `BibliographicResource` and `Resource` (moved from mex-invenio's `modelconf.json`)
+- add `<id>.section` labels for all sections to `de.po` and `en.po`
+- entity checks now validate `sections.yaml` against the entity fields and require a
+  label for every section
 
 ### Changes
 
