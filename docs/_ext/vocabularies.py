@@ -62,6 +62,12 @@ def _localized(value: Any, language: str = "en") -> str:  # noqa: ANN401
         return str(value.get(language) or next(iter(value.values()), ""))
     return str(value or "")
 
+def _exact_matches(concept: dict[str, Any]) -> str:
+    """Return the exactMatch values of a concept as a comma-separated string."""
+    matches = concept.get("exactMatch") or []
+    if isinstance(matches, str):
+        matches = [matches]
+    return ", ".join(str(match) for match in matches)
 
 def _collect_use_schemes(node: Any) -> set[str]:  # noqa: ANN401
     """Collect all useScheme values recursively from a schema node."""
@@ -144,8 +150,8 @@ class MExVocabulariesDirective(SphinxDirective):
     required_arguments = 1
     has_content = False
 
-    columns: ClassVar[list[str]] = ["Label", "Identifier", "Definition"]
-    column_widths: ClassVar[list[int]] = [20, 30, 50]
+    columns: ClassVar[list[str]] = ["Label", "Identifier", "Definition", "Exact match"]
+    column_widths: ClassVar[list[int]] = [15, 25, 35, 25]
 
     def run(self) -> list[nodes.Node]:
         """Build one section with a concept table for each vocabulary."""
@@ -195,6 +201,7 @@ class MExVocabulariesDirective(SphinxDirective):
                 self._cell(_localized(concept.get("prefLabel"))),
                 self._cell(f"``{concept['identifier']}``", escape=False),
                 self._cell(_localized(concept.get("definition"))),
+                self._cell(_exact_matches(concept)),
             ]
             for concept in vocabulary.concepts
         ]
