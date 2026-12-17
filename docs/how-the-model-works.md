@@ -130,18 +130,6 @@ The value provided for such a property at runtime must be a URI of a Concept tha
 
 A full list of all vocabularies, their URIs, the entity properties that reference them, and their equivalents where applicable, is provided in the corresponding chapter on [Controlled Vocabularies](controlled-vocabularies.md).
 
-#### Synchronising local vocabulary copies
-
-MEx keeps local copies of external vocabularies (see [How external sources are managed](controlled-vocabularies.md)). Their synchronisation with the upstream source is a manual task. The following procedure is recommended:
-
-1. Record for every derived vocabulary the upstream source and the version or date it was last compared with. The table "Alignment with EU vocabularies and other standards" in [Controlled vocabularies](controlled-vocabularies.md) is the place to document the source.
-2. Check the upstream sources regularly and in any case before a major release of the model and after a new release of HealthDCAT-AP.
-3. Compare the upstream changes with the local copy. MEx only adopts terms that are relevant in the scope of RKI, so not every upstream addition has to be adopted.
-4. Add adopted terms as new concepts with new identifiers, following the governance rules. Do not reuse identifiers of deleted concepts.
-5. Handle deprecated upstream terms as deprecations in MEx and check existing metadata before removing a concept.
-6. Update the matches to the upstream vocabulary.
-7. Document the change in `CHANGELOG.md`, including the upstream version it is based on.
-
 ## Identifier system
 
 ### Format
