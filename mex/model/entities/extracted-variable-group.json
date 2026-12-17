@@ -36,24 +36,6 @@
             "pattern": "^[^\\n\\r]+$",
             "type": "string"
         },
-        "keyword": {
-            "closeMatch": [
-                "http://www.w3.org/ns/dcat#keyword"
-            ],
-            "default": [],
-            "description": "A keyword or tag describing the variable group.",
-            "items": {
-                "anyOf": [
-                    {
-                        "$ref": "/mex/model/fields/text"
-                    },
-                    {
-                        "$ref": "/mex/model/fields/link"
-                    }
-                ]
-            },
-            "type": "array"
-        },
         "stableTargetId": {
             "$ref": "/mex/model/entities/merged-variable-group#/identifier",
             "description": "The identifier of the merged item that this extracted item belongs to.",

@@ -948,10 +948,6 @@ msgctxt "Resource"
 msgid "keywords.section"
 msgstr "Theme & Keywords"
 
-msgctxt "VariableGroup"
-msgid "keyword.description"
-msgstr "Keywords describing the variable group"
-
 msgctxt "Variable"
 msgid "technicalName.singular"
 msgstr "Technical variable name"

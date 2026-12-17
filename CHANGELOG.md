@@ -30,7 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### extracted- and merged-variable-group.json
 
 - add properties:
-  - `keyword`
   - `title` *required*
 
 - delete properties:

@@ -343,7 +343,6 @@ VariableGroup:
   - id: general
     fields:
       - title
-      - keyword
   - id: relatedResources
     fields:
       - usedIn
