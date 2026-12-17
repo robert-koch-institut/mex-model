@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- add `fields/category.json` with the properties `value` (required), `label` and
+  `language`
 - new `vocabulary-checks` to validate concepts and concept-schemes
 - add missing `.description` translations for 25 entity fields in `de.po` and `en.po`
 - add missing `msgid_plural` forms for all array fields in `de.po` and `en.po`
@@ -25,7 +27,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+#### extracted- and merged-variable-group.json
+
+- add properties:
+  - `title` *required*
+
+- delete properties:
+  - `label` *required*
+
+- rename properties:
+  - `containedBy` (old) to `usedIn` (new) *required* in order to harmonize with `Variable.usedIn`
+
+#### extracted- and merged-variable.json
+
+- add properties:
+  - `datatypeInPrimarySource` *required*
+  - `datatypeStandardized`
+  - `propertyURL`
+  - `surveyInstrument`
+  - `technicalName` *required*
+  - `title`
+
+- delete properties:
+  - `codingSystem`
+  - `dataType`
+  - `label` *required*
+
+- change properties:
+  - `valueSet`: items are now `fields/category` objects (`value`, `label`,
+    `language`) instead of strings
+
+#### general changes
+
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
+- adapted translations according to the declared changes made in mex/model/entities
+- adapted `config/sections.yaml` to the new `Variable` and `VariableGroup` fields
+- `concept-schemes.json`: the `datatype-standardized` scheme is now based on the
+  XSD datatypes instead of the CSVW datatypes (new label and description)
 - BREAKING: `concept.json` and `concept-scheme.json` now describe the vocabulary
   files as they are actually written:
   - `prefLabel`: an object with `de` and `en` (both required)
