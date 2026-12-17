@@ -261,12 +261,13 @@ def test_table() -> None:
         head_row,
         concept_row,
     ]
-    vocabulary = make_vocabulary(
+        vocabulary = make_vocabulary(
         concepts=[
             {
                 "identifier": f"{ITEM}/frequency-1",
                 "prefLabel": {"en": "triennial"},
                 "definition": {"en": "Every three years."},
+                "exactMatch": ["http://example.org/a", "http://example.org/b"],
             }
         ]
     )
@@ -276,9 +277,16 @@ def test_table() -> None:
     assert table == directive.state.build_table.return_value
     directive.state.build_table.assert_called_once_with(
         (
-            [20, 30, 50],
-            [["Label", "Identifier", "Definition"]],
-            [["triennial", f"``{ITEM}/frequency-1``", "Every three years."]],
+            [15, 25, 35, 25],
+            [["Label", "Identifier", "Definition", "Exact match"]],
+            [
+                [
+                    "triennial",
+                    f"``{ITEM}/frequency-1``",
+                    "Every three years.",
+                    "http://example.org/a, http://example.org/b",
+                ]
+            ],
         ),
         directive.lineno,
     )
