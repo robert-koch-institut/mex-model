@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- added updated specification for MEx
 - new `vocabulary-checks` to validate concepts and concept-schemes
 - add missing `.description` translations for 25 entity fields in `de.po` and `en.po`
 - add missing `msgid_plural` forms for all array fields in `de.po` and `en.po`
@@ -22,6 +23,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add `<id>.section` labels for all sections to `de.po` and `en.po`
 - entity checks now validate `sections.yaml` against the entity fields and require a
   label for every section
+
+#### Specification chapters (`docs/`)
+
+- `introduction.md`: purpose of the specification (newcomers, experienced users, standards context), chapter overview with target audience per chapter
+- `how-the-model-works.md`:
+  - where the model is used (mex-common, mex-assets/mex-extractors, mex-admin/mex-editor, mex-invenio) incl. BPMN 2.0 process diagram of the metadata generation
+  - namespaces and prefixes (dcat, dcterms, prov, foaf, org, vcard, skos, dpv, healthdcat, dcatde, mex, item, json-schema)
+  - repository layout and the five JSON file types (`entities`, `extension`, `fields`, `i18n`, `vocabularies`), incl. the custom keyword `useScheme`
+  - identifier system (format, generation rules, stability guarantees)
+  - lifecycle of a MEx item in five stages (extraction, storage and merging, manual curation, publication, metadata updates) and the rationale for the Extracted/Merged variants
+- `entity-conventions.md`:
+  - Extracted vs. Merged entities, properties unique to each variant
+  - conditional modelling of Merged entities depending on `supersededBy`
+  - per-entity guidance for all entity types (AccessPlatform, Activity, BibliographicResource, Concept, ConceptScheme, Consent, ContactPoint, Distribution, Location, Organization, OrganizationalUnit, Person, PrimarySource, Resource, ResourceSeries, Variable, VariableGroup) with "When to use", "Common pitfalls", schema detail and generated example JSON instances
+- `deduplication-mechanism.md`: manual deduplication by metadata managers via MEx Admin, the `supersededBy` property, the three-step merging workflow, the resulting "tombstone item" and the validation contract for superseded Merged items
+- `controlled-vocabularies.md`: generated vocabulary list incl. "used by" entity types, alignment with EU vocabularies and other standards, governance (local copies of external vocabularies, change requests, adding/deprecating/retiring concepts, procedure for synchronizing local copies, which is documented only in this chapter), vocabulary details with one concept table per vocabulary, showing label, identifier, definition and `exactMatch`
+- `validation-rules.md`: schema validation (JSON Schema Draft 2020-12, closed content model, required/optional properties, field type constraints, read-only properties), vocabulary validation (`useScheme` and its limits), cardinality rules, cross-entity validation (referential integrity, provenance references, behavior on failure) and obligation levels (MUST / MAY)
+- `mappings.md`: MEx as a DCAT-inspired model (DCAT 2.0, PROV-O, SKOS, HealthDCAT-AP, Organization Ontology, DPV), conceptual mapping with the three interoperability levels (A/E/P), annotation properties, MEx-specific extensions beyond DCAT, HealthDCAT-AP background, entity mapping and implementation notes (EHDS)
+- `maintaining-the-specification.md`: principles, sources of content, documentation toolchain and quality gates, change workflow (PR, release, docs deployment to GitHub Pages), checklists for model changes, maintenance of extensions and dependencies, roles and responsibilities
+- `docs/index.md`: new entry page with table of contents for all chapters
+- `docs/img/`: process diagrams and images (MEx metadata generation BPMN 2.0 workflow, MEx git relations) incl. `.drawio` sources
+
+#### Documentation toolchain
+
+- new Sphinx extension `docs/_ext/mex_schema.py` with the directives `{mex-entity}`, `{mex-field}` and `{mex-entity-list}`, which embed schemas of single entities/fields into markdown pages
+- new Sphinx extension `docs/_ext/mex_example.py` with the directive `{mex-example}`, which renders example JSON instances of entities generated with `mex-artificial`
+- new Sphinx extension `docs/_ext/jsonschema_patches.py`, which adapts the rendering of `sphinx-jsonschema` to the MEx schemas:
+  - `useScheme` properties get a row linking to their vocabulary, and their examples link to the concepts
+  - `default` and `pattern` values are rendered verbatim as inline code
+  - `:ref:` / `:jsonschema-ref:` roles are converted to MyST syntax
+- new dependency group `docs` (`mex-artificial>=3,<4`), installed by default together with `dev` (`tool.uv.default-groups`)
+- `docs/_static/custom.css`: styling for the new docs pages
+- new tests for the docs toolchain: `tests/test_docs_build.py` (docs build without warnings), `tests/test_docs_jsonschema_patches.py`, `tests/test_docs_mex_example.py`, `tests/test_docs_mex_schema.py`, `tests/test_docs_vocabularies.py`
 
 ### Changes
 
@@ -40,12 +74,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - scope `keyword.description` per entity in `de.po`, matching `en.po`
 - silence dennis `W302` warnings for entity labels that are correctly identical to
   their msgid, e.g. `Person`
+- all documentation pages are now written in Markdown (MyST) instead of reStructuredText (`source_suffix = {".md": "markdown"}`)
+- `docs/conf.py` rewritten: extensions are loaded from `docs/_ext`, `myst_parser` is enabled (with `colon_fence`, `fieldlist`, `deflist` and heading anchors up to level 3)
+- `docs/vocabularies.py` moved to `docs/_ext/vocabularies.py`; new directive `mexvocabularylist` that lists vocabularies incl. the entity types using them; the concept tables of `mexvocabularies` get a new column "Exact match" with the `exactMatch` values of each concept
+- `pyproject.toml`:
+  - `sphinx-jsonschema>=1.19` raised to `>=1.20`; new dev dependencies `docutils>=0.21`, `myst-parser>=3`, `sphinx<9`, `types-docutils`
+  - coverage omit narrowed from `docs/*` to `docs/conf.py`, so that the docs extensions are covered by tests
+  - removed the mypy override that ignored the former modules `navigation` and `schemas`
+- `.pre-commit-config.yaml`: the `mypy` hook now also checks the `docs` directory
+- `tests/conftest.py`: adapted to the new docs tests
+- `uv.lock`: updated for the new dependencies
 
 ### Deprecated
 
 ### Removed
 
 - remove the stray `entityType` key from `activity-type-1` and `activity-type-3`
+- `docs/index.rst`, replaced by `docs/index.md`
+- `docs/navigation.py` (derived the sidebar from the sections and directives of the docs index; navigation is now handled by the MyST `toctree`) and `tests/test_navigation.py`
+- `docs/schemas.py` (the `mexschemas` directive and the rendering of the `supersededBy` gate) and `tests/test_schemas.py`, replaced by `docs/_ext/mex_schema.py` and `docs/_ext/jsonschema_patches.py`
 
 ### Fixed
 
