@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and for `useScheme` in the extension definition
 - schema checks now require string fields with a regex `pattern` to have
   `examples` that match that pattern
+- add `config/sections.yaml`, with the ordered field sections for every entity type
+- add `<id>.section` labels for all sections to `de.po` and `en.po`
+- entity checks now validate `sections.yaml` against the entity fields and require a
+  label for every section
 
 #### Specification chapters (`docs/`)
 
@@ -55,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 - BREAKING: `concept.json` and `concept-scheme.json` now describe the vocabulary
   files as they are actually written:
   - `prefLabel`: an object with `de` and `en` (both required)

@@ -15,6 +15,7 @@ from importlib.resources import files
 from typing import Any
 from urllib.parse import urlparse
 
+import yaml
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError
 
@@ -398,13 +399,16 @@ def find_missing_plural_translation_violations(
 def find_misplaced_translation_violations(
     field_names_by_entity: Mapping[str, Iterable[str]],
     po_data_by_language: dict[str, str],
+    section_ids_by_entity: Mapping[str, Iterable[str]] | None = None,
 ) -> list[str]:
     """Check that every entity-scoped msgid belongs to a field of that entity.
 
     A msgid scoped to an unknown entity, or to an entity that lacks the field,
     is never looked up and usually means the `msgctxt` was set to the wrong
-    entity. Context-free msgids are not checked.
+    entity. A scoped `<id>.section` msgid must instead name one of the
+    entity's sections. Context-free msgids are not checked.
     """
+    section_ids_by_entity = section_ids_by_entity or {}
     violations: list[str] = []
     for language, po_text in sorted(po_data_by_language.items()):
         for context, msgid in sorted(
@@ -418,7 +422,14 @@ def find_misplaced_translation_violations(
                     f"(msgid {msgid!r})"
                 )
                 continue
-            field = msgid.split(".", 1)[0]
+            field, _, suffix = msgid.partition(".")
+            if suffix == "section":
+                if field not in set(section_ids_by_entity.get(context, ())):
+                    violations.append(
+                        f"{language}: msgctxt {context!r} has msgid {msgid!r} "
+                        f"but {context} has no section {field}"
+                    )
+                continue
             if field not in set(field_names_by_entity[context]):
                 violations.append(
                     f"{language}: msgctxt {context!r} has msgid {msgid!r} "
@@ -427,7 +438,7 @@ def find_misplaced_translation_violations(
     return violations
 
 
-MSGID_SUFFIXES = ("singular", "description")
+MSGID_SUFFIXES = ("singular", "description", "section")
 
 
 def find_malformed_msgid_violations(po_data_by_language: dict[str, str]) -> list[str]:
@@ -473,6 +484,81 @@ def find_missing_entity_label_violations(
             f"{language}: no translation found for entity {entity_name!r}"
             for entity_name in sorted(set(entity_names))
             if (None, entity_name) not in msgids
+        )
+    return violations
+
+
+def find_section_violations(
+    sections_by_entity: Mapping[str, Any],
+    field_names_by_entity: Mapping[str, Iterable[str]],
+) -> list[str]:
+    """Check the shape and field names of `config/sections.yaml`.
+
+    Every entity must be known and map to a list of `{id, fields}` mappings.
+    Section ids must be unique per entity, every field must exist on the
+    entity, and no field may be listed in more than one section.
+    """
+    violations: list[str] = []
+    for entity_name, sections in sorted(sections_by_entity.items()):
+        if entity_name not in field_names_by_entity:
+            violations.append(f"sections: {entity_name!r} is not a known entity")
+            continue
+        if not isinstance(sections, list):
+            violations.append(f"sections: {entity_name} must map to a list")
+            continue
+        entity_fields = set(field_names_by_entity[entity_name])
+        seen_ids: set[str] = set()
+        seen_fields: set[str] = set()
+        for index, section in enumerate(sections):
+            if (
+                not isinstance(section, dict)
+                or set(section) != {"id", "fields"}
+                or not isinstance(section["id"], str)
+                or not isinstance(section["fields"], list)
+                or not section["fields"]
+            ):
+                violations.append(
+                    f"sections: {entity_name}[{index}] must have exactly a string "
+                    "`id` and a non-empty list of `fields`"
+                )
+                continue
+            section_id = section["id"]
+            location = f"sections: {entity_name}.{section_id}"
+            if section_id in seen_ids:
+                violations.append(f"{location} is defined more than once")
+            seen_ids.add(section_id)
+            for field in section["fields"]:
+                if field not in entity_fields:
+                    violations.append(
+                        f"{location} lists {field!r}, "
+                        f"which is not a field of {entity_name}"
+                    )
+                elif field in seen_fields:
+                    violations.append(
+                        f"{location} lists {field!r}, which is already in another "
+                        "section"
+                    )
+                seen_fields.add(field)
+    return violations
+
+
+def find_missing_section_translation_violations(
+    section_ids_by_entity: Mapping[str, Iterable[str]],
+    po_data_by_language: dict[str, str],
+) -> list[str]:
+    """Check that every section has a label in each .po file.
+
+    The label is the `<id>.section` msgid, scoped to the entity's own
+    `msgctxt` or context-free.
+    """
+    violations: list[str] = []
+    for language, po_text in sorted(po_data_by_language.items()):
+        msgids = _extract_msgids(po_text)
+        violations.extend(
+            f"{language}: no translation found for {entity_name} section {section_id}"
+            for entity_name, section_ids in sorted(section_ids_by_entity.items())
+            for section_id in sorted(set(section_ids))
+            if not _has_msgid(msgids, entity_name, f"{section_id}.section")
         )
     return violations
 
@@ -571,6 +657,28 @@ def _load_extension_definition() -> dict[str, Any]:
     return definition
 
 
+def _load_sections() -> dict[str, Any]:
+    """Load `config/sections.yaml`, the ordered field sections per entity."""
+    raw = files("mex.model.config").joinpath("sections.yaml")
+    sections: dict[str, Any] = yaml.safe_load(raw.read_text("utf-8"))
+    return sections
+
+
+def _section_ids_by_entity(
+    sections_by_entity: Mapping[str, Any],
+) -> dict[str, set[str]]:
+    """Collect the section ids per entity, skipping malformed entries."""
+    return {
+        entity_name: {
+            section["id"]
+            for section in sections
+            if isinstance(section, dict) and isinstance(section.get("id"), str)
+        }
+        for entity_name, sections in sections_by_entity.items()
+        if isinstance(sections, list)
+    }
+
+
 def _load_concept_schemas() -> dict[str, dict[str, Any]]:
     """Load `concept.json` and `concept-scheme.json`, keyed by normalized name.
 
@@ -652,8 +760,14 @@ def _collect_violations() -> list[str]:
     violations += find_missing_plural_translation_violations(
         array_field_names_by_entity, I18N_PO_DATA_BY_LANGUAGE
     )
+    sections_by_entity = _load_sections()
+    section_ids_by_entity = _section_ids_by_entity(sections_by_entity)
+    violations += find_section_violations(sections_by_entity, field_names_by_entity)
+    violations += find_missing_section_translation_violations(
+        section_ids_by_entity, I18N_PO_DATA_BY_LANGUAGE
+    )
     violations += find_misplaced_translation_violations(
-        field_names_by_entity, I18N_PO_DATA_BY_LANGUAGE
+        field_names_by_entity, I18N_PO_DATA_BY_LANGUAGE, section_ids_by_entity
     )
     violations += find_malformed_msgid_violations(I18N_PO_DATA_BY_LANGUAGE)
     for name, schema in sorted(all_entities.items()):
