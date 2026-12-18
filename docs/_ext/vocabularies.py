@@ -62,12 +62,14 @@ def _localized(value: Any, language: str = "en") -> str:  # noqa: ANN401
         return str(value.get(language) or next(iter(value.values()), ""))
     return str(value or "")
 
+
 def _exact_matches(concept: dict[str, Any]) -> str:
     """Return the exactMatch values of a concept as a comma-separated string."""
     matches = concept.get("exactMatch") or []
     if isinstance(matches, str):
         matches = [matches]
     return ", ".join(str(match) for match in matches)
+
 
 def _collect_use_schemes(node: Any) -> set[str]:  # noqa: ANN401
     """Collect all useScheme values recursively from a schema node."""
