@@ -11,11 +11,11 @@ The MEx metadata model is not confined to a single application, but constitutes 
 
 The following process diagram illustrates how these components relate within the overall MEx workflow:
 
-```{figure} img/mex-git-relations.png
-:name: fig-mex-git-relations
-:alt: MEx Repository relations
+```{figure} img/mex-metadata-generation.png
+:name: fig-mex-metadata-generation
+:alt: MEx metadata generation BPMN 2.0 workflow
 
-MEx Repository relations
+MEx metadata generation BPMN 2.0 workflow
 ```
 
 ## Namespaces & prefixes
@@ -45,6 +45,12 @@ The directory is divided into five subdirectories, each with a distinct role.
 
 These directories are not independent. Entities are linked to each other via properties using `$ref`. To link a vocabulary to a property, `useScheme` was defined as a custom-property. This and other properties that the JSON Schema format cannot express natively are defined in `mex/model/extension`.
 
+```{figure} img/mex-git-relations.png
+:name: fig-mex-git-relations
+:alt: MEx Model repository layout
+
+MEx Model repository layout
+```
 
 ### `mex/model/entities`
 
@@ -188,14 +194,7 @@ The lifecycle of a MEx item follows a five-stage process chain:
 4. and finally published to make it findable (in the MEx metadata catalogue).
 5. metadata is changed/edited in the primary system, MEx Admin and/or MEx Editor
 
-The image illustrates the components involved at each stage.
-
-```{figure} img/mex-metadata-generation.png
-:name: fig-mex-metadata-generation
-:alt: MEx metadata generation BPMN 2.0 workflow
-
-MEx metadata generation BPMN 2.0 workflow
-```
+The {ref}`MEx metadata generation workflow <fig-mex-metadata-generation>` illustrates the components involved at each stage.
 
 #### Stage 1: Extraction
 
