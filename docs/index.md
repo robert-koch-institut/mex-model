@@ -1,7 +1,7 @@
 # MEx Metadata Model Specification
 
 ```{toctree}
-:maxdepth: 2
+:maxdepth: 3
 
 introduction
 how-the-model-works
@@ -11,3 +11,4 @@ controlled-vocabularies
 validation-rules
 mappings
 maintaining-the-specification
+```

@@ -6,8 +6,9 @@ As described in the chapter [How the model works](how-the-model-works.md), prope
 
 The following vocabularies are defined as JSON files in `mex/model/vocabularies/`. The Used by column lists the entity types that reference each vocabulary.
 
-{eval-rst}
+```{eval-rst}
 .. mexvocabularylist:: ../mex/model/vocabularies
+```
 
 The file `concept-schemes.json` serves as a registry of all vocabulary URIs (the `ConceptScheme` instances).
 

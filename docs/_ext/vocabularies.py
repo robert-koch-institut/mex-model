@@ -6,6 +6,10 @@ module provides a `mexvocabularies` directive instead, which renders one section
 one concept table per vocabulary and registers the concept scheme identifiers and the
 concept identifiers as labels, so that the `useScheme` properties and the examples of
 the entities can link to them.
+
+The vocabulary sections are also listed in the navigation sidebar: the toctree goes one
+level deeper than the chapters' second-level headings, and `prune_toc` drops every
+entry at that level except the vocabulary sections.
 """
 
 import json
@@ -30,6 +34,8 @@ CONCEPT_SCHEMES_FILE = "concept-schemes.json"
 ESCAPE_PATTERN = re.compile(r"([\\*`_|])")
 ITEM_URL = "https://mex.rki.de/item/"
 TITLE_SUFFIX = " vocabulary"
+VOCABULARY_CLASS = "mex-vocabulary"
+TOC_PRUNE_DEPTH = 3  # the page title is depth 1, its `##` headings are depth 2
 
 Cell = tuple[int, int, int, statemachine.StringList]
 
@@ -175,7 +181,7 @@ class MExVocabulariesDirective(SphinxDirective):
 
     def _section(self, vocabulary: Vocabulary) -> nodes.section:
         """Build a section holding the description and table of one vocabulary."""
-        section = nodes.section()
+        section = nodes.section(classes=[VOCABULARY_CLASS])
         section["names"].append(normalize_name(vocabulary.title))
         section += nodes.title(vocabulary.title, "", nodes.Text(vocabulary.title))
         self.state.document.note_implicit_target(section, section)
@@ -289,8 +295,43 @@ class MExVocabularyListDirective(MExVocabulariesDirective):
         return [table]
 
 
+def _toc_depth(node: nodes.Node) -> int:
+    """Return how many bullet lists of a table of contents enclose a node."""
+    depth = 0
+    while node.parent is not None:
+        node = node.parent
+        depth += isinstance(node, nodes.bullet_list)
+    return depth
+
+
+def prune_toc(app: Sphinx, doctree: nodes.document) -> None:
+    """Keep only vocabulary sections at the third level of a document's toc.
+
+    Runs after Sphinx collected the toc, so the toctree's maxdepth can be raised to
+    list the vocabularies in the sidebar without listing all other `###` headings.
+    """
+    toc = app.env.tocs.get(app.env.docname)
+    if toc is None:
+        return
+    keep = {
+        f"#{section['ids'][0]}"
+        for section in doctree.findall(nodes.section)
+        if VOCABULARY_CLASS in section["classes"] and section["ids"]
+    }
+    for item in list(toc.findall(nodes.list_item)):
+        if _toc_depth(item) != TOC_PRUNE_DEPTH:
+            continue
+        reference = next(item.findall(nodes.reference), None)
+        if reference is None or reference.get("anchorname") not in keep:
+            item.parent.remove(item)
+    for bullet_list in list(toc.findall(nodes.bullet_list)):
+        if bullet_list.parent is not None and not bullet_list.children:
+            bullet_list.parent.remove(bullet_list)
+
+
 def setup(app: Sphinx) -> dict[str, Any]:
-    """Register the vocabularies directive."""
+    """Register the vocabularies directives and the toc pruning."""
     app.add_directive("mexvocabularies", MExVocabulariesDirective)
     app.add_directive("mexvocabularylist", MExVocabularyListDirective)
+    app.connect("doctree-read", prune_toc, priority=600)  # after the toc collector
     return {"parallel_read_safe": True, "parallel_write_safe": True, "version": "1.0"}

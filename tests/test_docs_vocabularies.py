@@ -6,6 +6,8 @@ from unittest.mock import MagicMock, call
 import pytest
 import vocabularies
 from docutils import nodes
+from docutils.utils import new_document
+from sphinx import addnodes
 from vocabularies import (
     MExVocabulariesDirective,
     MExVocabularyListDirective,
@@ -13,6 +15,7 @@ from vocabularies import (
     _localized,
     load_scheme_usage,
     load_vocabularies,
+    prune_toc,
     setup,
 )
 
@@ -220,6 +223,7 @@ def test_section(description: str) -> None:
     section = MExVocabulariesDirective._section(directive, vocabulary)
 
     assert section["names"] == ["frequency vocabulary"]
+    assert section["classes"] == ["mex-vocabulary"]
     assert section[0].astext() == "Frequency vocabulary"
     assert [type(node) for node in section[1:]] == (
         [nodes.paragraph, nodes.table] if description else [nodes.table]
@@ -261,7 +265,7 @@ def test_table() -> None:
         head_row,
         concept_row,
     ]
-        vocabulary = make_vocabulary(
+    vocabulary = make_vocabulary(
         concepts=[
             {
                 "identifier": f"{ITEM}/frequency-1",
@@ -334,6 +338,68 @@ def test_cell(text: str, *, escape: bool, expected: str) -> None:
     assert lines.items == [("controlled-vocabularies.md", 7)] * len(lines)
 
 
+def toc_entry(anchor: str, *children: nodes.Node) -> nodes.list_item:
+    reference = nodes.reference("", anchor, anchorname=anchor)
+    return nodes.list_item("", addnodes.compact_paragraph("", "", reference), *children)
+
+
+def toc_texts(toc: nodes.Node) -> list[str]:
+    return [node["anchorname"] for node in toc.findall(nodes.reference)]
+
+
+def test_prune_toc() -> None:
+    doctree = new_document("test")
+    doctree += nodes.section(ids=["governance"])
+    doctree += nodes.section(ids=["frequency-vocabulary"], classes=["mex-vocabulary"])
+    doctree += nodes.section(classes=["mex-vocabulary"])  # without ids
+    toc = nodes.bullet_list(
+        "",
+        toc_entry(
+            "",
+            nodes.bullet_list(
+                "",
+                toc_entry("#governance", nodes.bullet_list("", toc_entry("#how"))),
+                toc_entry(
+                    "#vocabulary-detail",
+                    nodes.bullet_list(
+                        "",
+                        toc_entry("#frequency-vocabulary"),
+                        nodes.list_item(),  # without reference
+                    ),
+                ),
+            ),
+        ),
+    )
+    app = MagicMock()
+    app.env.docname = "controlled-vocabularies"
+    app.env.tocs = {"controlled-vocabularies": toc}
+
+    prune_toc(app, doctree)
+
+    assert toc_texts(toc) == [
+        "",
+        "#governance",
+        "#vocabulary-detail",
+        "#frequency-vocabulary",
+    ]
+    governance = next(
+        reference.parent.parent
+        for reference in toc.findall(nodes.reference)
+        if reference["anchorname"] == "#governance"
+    )
+    assert not list(governance.findall(nodes.bullet_list))
+
+
+def test_prune_toc_without_toc() -> None:
+    app = MagicMock()
+    app.env.docname = "missing"
+    app.env.tocs = {}
+
+    prune_toc(app, new_document("test"))
+
+    assert app.env.tocs == {}
+
+
 def test_setup() -> None:
     app = MagicMock()
 
@@ -346,3 +412,4 @@ def test_setup() -> None:
         call("mexvocabularies", MExVocabulariesDirective),
         call("mexvocabularylist", MExVocabularyListDirective),
     ]
+    app.connect.assert_called_once_with("doctree-read", prune_toc, priority=600)
