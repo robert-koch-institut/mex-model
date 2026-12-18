@@ -100,7 +100,7 @@ Note that The HealthDCAT-AP alignment is under active development, as is HealthD
 | Relationship | n/a | n/a | MEx can make use of the class to send additional information, which are directly represented by the MEx entity's properties but not in HealthDCAT-AP. |
 | csvw:TableGroup | n/a | n/a | MEx model has no need to represent this. All variable groups belonging to one Resource item can be regarded as an instance of a TableGroup. |
 | csvw:Table | VariableGroup | E | The MEx entity is broader than CSVW in the sense as a variable group could also be represented as a table but also in other formats or the grouping of the variables could follow another ordering mechanism that is not structural but thematic. |
-| csvw:Column | Variable | E | MEx describes the variable in its own right - independent from a (tabular) structure. The modelling of Variable is strongly inspired by [Datapackage](https://datapackage.org), which is a schema for representing data structures (not just tables). |
+| csvw:Column | Variable | E | MEx describes the variable in its own right - independent from a tabular structure. The modelling of Variable is inspired by [Datapackage](https://datapackage.org). |
 | ContactPoint | ContactPoint | P | While the name of the entities are identical, MEx notion of contact point is narrower for it is used for representing a functional email account. |
 
 ### Implementation Notes

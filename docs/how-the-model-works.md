@@ -11,14 +11,14 @@ The MEx metadata model is not confined to a single application, but constitutes 
 
 The following process diagram illustrates how these components relate within the overall MEx workflow:
 
-```{figure} img/mex-metadata-generation.png
-:name: fig-mex-metadata-generation
-:alt: MEx metadata generation BPMN 2.0 workflow
+```{figure} img/mex-git-relations.png
+:name: fig-mex-git-relations
+:alt: MEx Repository relations
 
-MEx metadata generation BPMN 2.0 workflow
+MEx Repository relations
 ```
 
-## namespaces & prefixes
+## Namespaces & prefixes
 
 | Prefix | Namespace | Used for |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ MEx metadata generation BPMN 2.0 workflow
 | vcard: | <http://www.w3.org/2006/vcard/ns#> | Contact points |
 | skos: | <http://www.w3.org/2004/02/skos/core#> | Concepts and concept schemes |
 | dpv: | <https://w3id.org/dpv#> | Consent status / legal basis alignment |
-| healthdcat: | <http://healthdataportal.eu/ns/health#> | HealthDCAT-AP classes and properties |
+| healthdcat: | <http://healthdataportal.eu/ns/health#> | HealthDCAT-AP classes and properties (as at Release 8) |
 | dcatde: | <http://dcat-ap.de/def/dcatde/> (for references in mapping context) | DCAT-AP.de profile references |
 | mex: | <https://mex.rki.de/mex/model/> | MEx entity and field URIs |
 | item: | <https://mex.rki.de/item/> | Controlled vocabulary concept URIs and base URI of instance data |
@@ -44,6 +44,7 @@ The MEx metadata model is defined entirely as a set of [JSON Schema](https://jso
 The directory is divided into five subdirectories, each with a distinct role.
 
 These directories are not independent. Entities are linked to each other via properties using `$ref`. To link a vocabulary to a property, `useScheme` was defined as a custom-property. This and other properties that the JSON Schema format cannot express natively are defined in `mex/model/extension`.
+
 
 ### `mex/model/entities`
 
@@ -187,7 +188,14 @@ The lifecycle of a MEx item follows a five-stage process chain:
 4. and finally published to make it findable (in the MEx metadata catalogue).
 5. metadata is changed/edited in the primary system, MEx Admin and/or MEx Editor
 
-The {ref}`MEx metadata generation workflow <fig-mex-metadata-generation>` illustrates the components involved at each stage.
+The image illustrates the components involved at each stage.
+
+```{figure} img/mex-metadata-generation.png
+:name: fig-mex-metadata-generation
+:alt: MEx metadata generation BPMN 2.0 workflow
+
+MEx metadata generation BPMN 2.0 workflow
+```
 
 #### Stage 1: Extraction
 

@@ -61,9 +61,9 @@ Where a MEx vocabulary has an (established) equivalent, values should be mappabl
 * However, existing concepts can be assigned new pref- and altLabel values; the identifier remains the same
 * Since MEx is not a reference vocabulary, there is no complex maintenance, and changes are tracked only via Git
 
-### Synchronising local copies of external vocabularies
+### Synchronizing local copies of external vocabularies
 
-MEx keeps local copies of external vocabularies (see [How external sources are managed](controlled-vocabularies.md)). Their synchronisation with the upstream source is a manual task. The following procedure is recommended:
+MEx keeps local copies of external vocabularies (see [How external sources are managed](controlled-vocabularies.md)). Their synchronization with the upstream source is a manual task. The following procedure is recommended:
 
 1. Record for every derived vocabulary the upstream source and the version or date it was last compared with. The table "Alignment with EU vocabularies and other standards" in [Controlled vocabularies](controlled-vocabularies.md) is the place to document the source.
 2. Check the upstream sources regularly and in any case before a major release of the model and after a new release of HealthDCAT-AP.
