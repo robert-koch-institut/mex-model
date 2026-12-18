@@ -25,6 +25,9 @@ msgctxt "BibliographicResource"
 msgid "abstract.description"
 msgstr "Kurze Zusammenfassung des Inhalts"
 
+msgid "access.section"
+msgstr "Zugriff & Nutzungsrechte"
+
 msgid "accessPlatform.singular"
 msgid_plural "accessPlatform.plural"
 msgstr[0] "Zugriffsplattform"
@@ -113,6 +116,9 @@ msgstr[1] "Affiliationen"
 msgctxt "Person"
 msgid "affiliation.description"
 msgstr "Institution, zu der die Person zugehörig ist"
+
+msgid "affiliation.section"
+msgstr "Zugehörigkeit"
 
 msgctxt "BibliographicResource"
 msgid "alternateIdentifier.singular"
@@ -232,6 +238,9 @@ msgctxt "Resource"
 msgid "contact.description"
 msgstr "Kontakt für den Datenbestand/Datensatz"
 
+msgid "contact.section"
+msgstr "Kontakt"
+
 msgctxt "VariableGroup"
 msgid "containedBy.singular"
 msgid_plural "containedBy.plural"
@@ -285,6 +294,9 @@ msgctxt "Organization"
 msgid "country.description"
 msgstr "Staat, in dem die Organisation ansässig ist"
 
+msgid "coverage.section"
+msgstr "Datenabdeckung"
+
 msgctxt "Resource"
 msgid "created.singular"
 msgstr "Erstellt"
@@ -308,6 +320,16 @@ msgstr "Verfasser*in der Publikation"
 msgctxt "Resource"
 msgid "creator.description"
 msgstr "Person, die die Daten zusammengestellt/erstellt hat"
+
+msgid "creators.section"
+msgstr "Verantwortliche & Mitwirkende"
+
+msgctxt "BibliographicResource"
+msgid "creators.section"
+msgstr "Autor*innen"
+
+msgid "datasetSeries.section"
+msgstr "Datensatzkollektion"
 
 msgctxt "Variable"
 msgid "dataType.singular"
@@ -341,6 +363,9 @@ msgstr "Fachliche Beschreibung der Variable"
 msgctxt "ResourceSeries"
 msgid "description.description"
 msgstr "Kurze Beschreibung der Art der Kollektion"
+
+msgid "description.section"
+msgstr "Beschreibung"
 
 msgid "distribution.singular"
 msgid_plural "distribution.plural"
@@ -413,6 +438,9 @@ msgstr[1] "Herausgebende"
 msgctxt "BibliographicResource"
 msgid "editor.description"
 msgstr "Herausgebende der Publikation"
+
+msgid "editor.section"
+msgstr "Herausgebende"
 
 msgctxt "BibliographicResource"
 msgid "editorOfSeries.singular"
@@ -532,6 +560,9 @@ msgctxt "Person"
 msgid "familyName.description"
 msgstr "Nachname der Person"
 
+msgid "files.section"
+msgstr "Dateien"
+
 msgctxt "Person"
 msgid "fullName.singular"
 msgid_plural "fullName.plural"
@@ -565,6 +596,12 @@ msgstr[1] "Förderprogramme"
 msgctxt "Activity"
 msgid "fundingProgram.description"
 msgstr "Das Programm, in dem das Projekt gefördert wird, z. B. Horizont Europa"
+
+msgid "general.section"
+msgstr "Allgemein"
+
+msgid "generatedBy.section"
+msgstr "Zugehörige Projekte"
 
 msgctxt "Location"
 msgid "geoNamesId.singular"
@@ -757,6 +794,12 @@ msgid "identifierInPrimarySource.description"
 msgstr ""
 "Dient der Identifizierung des Metadatenobjekts im Originaldatenspeicher (Primärsystem)"
 
+msgid "identifiers.section"
+msgstr "Identifikatoren"
+
+msgid "imprint.section"
+msgstr "Impressum"
+
 msgctxt "Resource"
 msgid "inSeries.singular"
 msgid_plural "inSeries.plural"
@@ -914,6 +957,13 @@ msgctxt "ResourceSeries"
 msgid "keyword.description"
 msgstr "Die Kollektion beschreibende Stichworte"
 
+msgid "keywords.section"
+msgstr "Stichworte"
+
+msgctxt "Resource"
+msgid "keywords.section"
+msgstr "Thema & Schlagworte"
+
 msgid "label.singular"
 msgid_plural "label.plural"
 msgstr[0] "Bezeichnung"
@@ -952,6 +1002,9 @@ msgstr[1] "Sprachen"
 
 msgid "language.description"
 msgstr "Bei den Daten verwendete Sprache"
+
+msgid "legal.section"
+msgstr "Rechtsgrundlage & Provenienz"
 
 msgid "license.singular"
 msgstr "Lizenz"
@@ -1045,6 +1098,9 @@ msgid "methodDescription.description"
 msgstr ""
 "Beschreibung der Methode, die in der Erfassung, Analyse, Beobachtung oder "
 "Verarbeitung der Daten angewendet wird"
+
+msgid "methodology.section"
+msgstr "Methodik"
 
 msgctxt "Resource"
 msgid "minTypicalAge.singular"
@@ -1145,6 +1201,9 @@ msgctxt "OrganizationalUnit"
 msgid "parentUnit.description"
 msgstr "Nächst übergeordnete organisatorische Einheit"
 
+msgid "partners.section"
+msgstr "Partner & Fördermittelgebende"
+
 msgctxt "Resource"
 msgid "populationCoverage.singular"
 msgid_plural "populationCoverage.plural"
@@ -1157,6 +1216,9 @@ msgstr ""
 "Angabe welcher Teil oder welche Gruppe der Bevölkerung Untersuchungsgegenstand bei "
 "der Datenerhebung ist, z. B. Kleinkinder im Alter von 1 bis 3 Jahren oder "
 "Patient*innen mit Diabetes Typ 2"
+
+msgid "processing.section"
+msgstr "Datenerhebung & -prozessierung"
 
 msgctxt "Resource"
 msgid "provenance.singular"
@@ -1182,6 +1244,9 @@ msgstr "Im Rahmen eines Projektes/Vorhabens entstandene Veröffentlichung"
 msgctxt "Resource"
 msgid "publication.description"
 msgstr "Mit den Daten zusammenhängende Veröffentlichung"
+
+msgid "publication.section"
+msgstr "Veröffentlichungen & Dokumentation"
 
 msgctxt "BibliographicResource"
 msgid "publicationPlace.singular"
@@ -1231,6 +1296,9 @@ msgctxt "ResourceSeries"
 msgid "publisher.description"
 msgstr "Verantwortliche(r) für die Verfügbarmachung/Bereitstellung der Kollektion"
 
+msgid "quality.section"
+msgstr "Standards & Qualität"
+
 msgctxt "Resource"
 msgid "qualityInformation.singular"
 msgid_plural "qualityInformation.plural"
@@ -1274,6 +1342,9 @@ msgid "relatedResource.description"
 msgstr ""
 "Andere Datenbestände/Datensätze, die mit dem beschriebenen Datensatz in Zusammenhang "
 "stehen"
+
+msgid "relatedResources.section"
+msgstr "Verknüpfte Ressourcen"
 
 msgctxt "BibliographicResource"
 msgid "repositoryURL.singular"
@@ -1469,6 +1540,9 @@ msgctxt "Resource"
 msgid "stateOfDataProcessing.description"
 msgstr "Verarbeitungszustand der Daten, z.B. roh oder aggregiert"
 
+msgid "structure.section"
+msgstr "Organisationsstruktur"
+
 msgctxt "BibliographicResource"
 msgid "subtitle.singular"
 msgid_plural "subtitle.plural"
@@ -1496,6 +1570,9 @@ msgid "supersededBy.description"
 msgstr ""
 "Zugehöriger Eintrag der ein bevorzugtes Duplikat ist, weil er diesen Eintrag ersetzt, "
 "konsolidiert oder auf andere Weise obsolet macht."
+
+msgid "technical.section"
+msgstr "Technischer Zugang"
 
 msgid "technicalAccessibility.singular"
 msgstr "Zugriffsmöglichkeit"
@@ -1580,6 +1657,9 @@ msgctxt "BibliographicResource"
 msgid "titleOfSeries.description"
 msgstr "Titel der Buchreihe, zu der das Buch gehört"
 
+msgid "titleProper.section"
+msgstr "Gesamttitelangabe"
+
 msgid "unitInCharge.singular"
 msgid_plural "unitInCharge.plural"
 msgstr[0] "Verantwortliches Fachgebiet"
@@ -1607,6 +1687,9 @@ msgstr[1] "Zugehörige Daten"
 msgctxt "Variable"
 msgid "usedIn.description"
 msgstr "Datenbestand/Datensatz aus dem die Variable stammt"
+
+msgid "values.section"
+msgstr "Werte & Kodierung"
 
 msgctxt "Variable"
 msgid "valueSet.singular"

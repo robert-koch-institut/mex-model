@@ -33,7 +33,7 @@ repos:
         additional_dependencies: [dennis]
         files: \.po$
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.10
+    rev: 0.13.13
     hooks:
       - id: uv-lock
         name: uv
@@ -51,7 +51,7 @@ repos:
       name: entity checks
       entry: uv run python scripts/check_entities.py
       language: system
-      files: ^mex/model/(entities|fields|vocabularies|extension)/.*\.json$
+      files: ^mex/model/((entities|fields|vocabularies|extension)/.*\.json|config/.*\.yaml|i18n/.*\.po)$
       pass_filenames: false
     - id: vocabulary-checks
       name: vocabulary checks
