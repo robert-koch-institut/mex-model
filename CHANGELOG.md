@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changes
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [5.3.1] - 2026-12-21
+
+### Added
+
 - added updated specification for MEx
 - new `vocabulary-checks` to validate concepts and concept-schemes
 - add missing `.description` translations for 25 entity fields in `de.po` and `en.po`
@@ -85,8 +99,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tests/conftest.py`: adapted to the new docs tests
 - `uv.lock`: updated for the new dependencies
 
-### Deprecated
-
 ### Removed
 
 - remove the stray `entityType` key from `activity-type-1` and `activity-type-3`
@@ -113,11 +125,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix german grammar in `ResourceSeries.accrualPeriodicity` description
 - fix capitalization of the english `Resource` and `ResourceSeries` labels
 
-### Security
-
 ## [5.3.0] - 2026-11-25
-
-### Added
 
 #### mex/model/entities/
 
@@ -467,8 +475,6 @@ A new entity type, including the following properties (RKIMEX-14):
 - new template <https://github.com/robert-koch-institut/mex-template/commit/26afa8>
 
 ## [5.0.0] - 2026-06-02
-
-### Added
 
 #### Added Vocabulary file
 
