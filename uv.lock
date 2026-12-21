@@ -9,10 +9,10 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'emscripten'",
     "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
@@ -940,7 +940,7 @@ wheels = [
 
 [[package]]
 name = "mex-artificial"
-version = "3.2.0"
+version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-types" },
@@ -948,16 +948,17 @@ dependencies = [
     { name = "mex-common" },
     { name = "pydantic" },
     { name = "rich" },
+    { name = "ruamel-yaml" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d1/68/8223ff87509836c4d1c4882becc47a7ea69807334371834f4cfd80ad7691/mex_artificial-3.2.0.tar.gz", hash = "sha256:758be5c5198ec3c43a7d4173fc01b7da41b571c549c753372d2d51b85bbe8b6a", size = 12555, upload-time = "2026-10-21T11:55:41.857Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fb/cc/6c9aa8deeab79785ae8e46e0794cad085c13a1a2785c396be4c7de8cc4fa/mex_artificial-4.0.0.tar.gz", hash = "sha256:6ad54e76c806458fd56db2427b4ccaf8a34cdf937dc81c05109d27ddca71bd8f", size = 22996, upload-time = "2026-12-14T13:35:57.673Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/03/e9/2487b6151ab2161f9c965ad43f155e1f4f297009bb017faa05a532203fae/mex_artificial-3.2.0-py3-none-any.whl", hash = "sha256:f802ef5220a9dafc07f647f938a21f4ad819bdb344ba06b40d677f067fc6c352", size = 13474, upload-time = "2026-10-21T11:55:40.719Z" },
+    { url = "https://files.pythonhosted.org/packages/19/d2/430c29c0304df37cb34bf53e77d5eeaab409ff99862c48c9211fc4d0222d/mex_artificial-4.0.0-py3-none-any.whl", hash = "sha256:bc60739c97450252d277375a9047120188322cf90ff761d9b48ca9e5749bbe5e", size = 24623, upload-time = "2026-12-14T13:35:56.491Z" },
 ]
 
 [[package]]
 name = "mex-common"
-version = "3.6.0"
+version = "5.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "backoff" },
@@ -972,9 +973,9 @@ dependencies = [
     { name = "requests" },
     { name = "tabulate" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b3/49/b564725eaa6beba25c325528e2bb848ed655fbb1fa43db9c115b400d66a2/mex_common-3.6.0.tar.gz", hash = "sha256:1d3d5b22c4cc34986efc8bf4539f7d8734be74b180a0e580ef9e164a21fc1c70", size = 103753, upload-time = "2026-10-21T12:20:57.043Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/2f/3058f7f9b215921c79c789fecdb3933f112819219305350c654a88ed3726/mex_common-5.0.1.tar.gz", hash = "sha256:02fbaae9e88262f4b408f85d29c93a373cda075d107a4989dd212d3c5abfd8a5", size = 119713, upload-time = "2026-12-17T12:21:49.241Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/15/b06f94023dfc0c5082b32a84d5d42120830dfadd7a8008b305793c1506d1/mex_common-3.6.0-py3-none-any.whl", hash = "sha256:1f2b027201f90d7f22bd245d29cfa47a0fe6b1ac8538b1e46ecd9380ff42b5e0", size = 154265, upload-time = "2026-10-21T12:20:55.464Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/17/87802b408e225406ab5cb5dd4200da4ef3fc8f52ee97fa0cafc356cbd667/mex_common-5.0.1-py3-none-any.whl", hash = "sha256:59bc755dada4c0a5cb655e09ccc88ba219e5def5fd3120c37928866bed858fe1", size = 171089, upload-time = "2026-12-17T12:21:47.634Z" },
 ]
 
 [[package]]
@@ -1029,7 +1030,7 @@ dev = [
     { name = "types-jsonschema" },
     { name = "types-pyyaml" },
 ]
-docs = [{ name = "mex-artificial", specifier = ">=3,<4" }]
+docs = [{ name = "mex-artificial", specifier = ">=4,<5" }]
 
 [[package]]
 name = "mypy"
@@ -2001,6 +2002,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ba/a5/9672e532fe02cd3b92c78cfd8743abca939d96853006c63835009a1ecb6f/rpds_py-2026.9.1-pp312-pypy312_pp73-musllinux_1_2_x86_64.whl", hash = "sha256:6b9bf3135b4ad5981df9a73d71a35272d650a2985ae9c2746357b24d59de2448", size = 591126, upload-time = "2026-10-04T16:32:29.274Z" },
     { url = "https://files.pythonhosted.org/packages/80/ef/3a9f8e4279c7920af561deed4cb7ebebed2794a8f608cf404d5eef14a105/rpds_py-2026.9.1-pp312-pypy312_pp80-macosx_10_12_x86_64.whl", hash = "sha256:56c6952a9b15047466d0c2347c446a761d4527f89976156341e68f0ce5cc08b0", size = 357108, upload-time = "2026-10-04T16:32:31.641Z" },
     { url = "https://files.pythonhosted.org/packages/b7/55/4b2fa381a583760aea5c92841e4e928a358e1c6511b129219e9c2826a226/rpds_py-2026.9.1-pp312-pypy312_pp80-macosx_11_0_arm64.whl", hash = "sha256:b242c27c8f836305a4a72df9cdd564386ac57b807bd252a063223331c9316b37", size = 346877, upload-time = "2026-10-04T16:32:34.061Z" },
+]
+
+[[package]]
+name = "ruamel-yaml"
+version = "0.19.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c7/3b/ebda527b56beb90cb7652cb1c7e4f91f48649fbcd8d2eb2fb6e77cd3329b/ruamel_yaml-0.19.1.tar.gz", hash = "sha256:53eb66cd27849eff968ebf8f0bf61f46cdac2da1d1f3576dd4ccee9b25c31993", size = 142709, upload-time = "2026-01-02T16:50:31.84Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b8/0c/51f6841f1d84f404f92463fc2b1ba0da357ca1e3db6b7fbda26956c3b82a/ruamel_yaml-0.19.1-py3-none-any.whl", hash = "sha256:27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93", size = 118102, upload-time = "2026-01-02T16:50:29.201Z" },
 ]
 
 [[package]]

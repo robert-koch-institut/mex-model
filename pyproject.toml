@@ -30,7 +30,7 @@ dev = [
     "types-pyyaml",
 ]
 docs = [
-    "mex-artificial>=3,<4",
+    "mex-artificial>=4,<5",
 ]
 
 [tool.coverage.run]
