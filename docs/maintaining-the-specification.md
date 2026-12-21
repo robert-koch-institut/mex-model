@@ -1,6 +1,6 @@
 # Maintaining the specification
 
-This chapter describes how the specification is kept consistent with the MEx model. It is primarily addressed to metadata specialists who change schemas and vocabularies and developers who change the documentation toolchain. Metadata specialists will find the checklists for content changes in the section [Checklists for model changes](#checklists-for-model-changes).
+This chapter describes how the specification is kept consistent with the MEx model. It is primarily addressed to metadata specialists who change schemas and vocabularies and to developers who change the documentation toolchain. Metadata specialists will find the checklists for content changes in the section [Checklists for model changes](#checklists-for-model-changes).
 
 ## Principles
 
@@ -44,7 +44,7 @@ The specification is built with Sphinx and the MyST parser. All pages are writte
 | `docs/conf.py` | Sphinx configuration: extensions, MyST settings (`colon_fence`, `fieldlist`, `deflist`, heading anchors up to level 3) and HTML theme |
 | `docs/_ext/mex_schema.py` | Provides the directives `{mex-entity}` and `{mex-field}`. Both delegate to the `jsonschema` directive of sphinx-jsonschema. |
 | `docs/_ext/jsonschema_patches.py` | Adjusts how sphinx-jsonschema renders MEx schemas: adds a `useScheme` row with a link to the vocabulary, renders `default` and `pattern` as inline code, converts `:ref:` roles to MyST syntax and folds the `supersededBy` condition of Merged schemas into a readable note |
-| `docs/_ext/mex_example.py` | Provides the directive `{mex-example}`. Generates an artificial Merged item with `mex-artificial` or reads a concept or concept scheme from the local vocabularies. |
+| `docs/_ext/mex_example.py` | Provides the directive `{mex-example}`. Generates an artificial Merged Item with `mex-artificial` or reads a concept or concept scheme from the local vocabularies. |
 | `docs/_ext/vocabularies.py` | Provides the directive `mexvocabularies`. Renders one section with a concept table per vocabulary and registers the concept scheme identifiers as link targets for `useScheme`. |
 | `docs/_static/custom.css` | Style adjustments of the HTML output |
 
@@ -69,7 +69,7 @@ The directives are used as follows:
 ```
 ````
 
-Entity names are written in CamelCase and converted to kebab-case file names, e.g. `AccessPlatform` resolves to `extracted-access-platform.json` and `merged-access-platform.json`. If no `extracted-` file exists, the directive renders the single schema file of the entity (e.g. `concept.json`). Field names are converted to lower case and resolved to `mex/model/fields/<name>.json`.
+Entity names are written in CamelCase and converted to kebab-case file names, e.g., `AccessPlatform` resolves to `extracted-access-platform.json` and `merged-access-platform.json`. If no `extracted-` file exists, the directive renders the single schema file of the entity (e.g., `concept.json`). Field names are converted to lower case and resolved to `mex/model/fields/<name>.json`.
 
 ### Quality gates
 
@@ -81,7 +81,7 @@ Changes are checked automatically at several points:
 | Test suite | testing workflow (`testing.yml`) on every pull request, for all supported Python versions | Schema syntax, field validation, vocabularies, translations, consistency between Extracted and Merged schemas, identical declaration of properties with the same name across entities, the `supersededBy` condition, the Sphinx extensions and a full documentation build without warnings |
 | Changelog check | reviewing workflow (`reviewing.yml`) on every pull request | Fails if `CHANGELOG.md` was not modified |
 
-Locally, the same checks are run with `make lint` and `make test`. The specification is built with `make docs`, the output is written to `docs/dist`.
+Locally, the same checks are run with `make lint` and `make test`. The specification is built with `make docs`; the output is written to `docs/dist`.
 
 ## Change workflow
 
@@ -145,7 +145,7 @@ After a model release, check that the examples in the published specification ma
 
 ## Roles and responsibilities
 
-This chapter is mostly concerned with updates to the specification, rather than the model itself.
+This section is mostly concerned with updates to the specification, rather than the model itself.
 
 | Role | Responsibilities |
 | --- | --- |

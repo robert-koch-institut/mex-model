@@ -1,6 +1,6 @@
 # Validation rules
 
-The MEx model uses JSON Schema as its primary validation mechanism. Every entity schema enforces structural constraints such as required fields, allowed types, value patterns, that can be checked automatically. This section documents what is validated, what is not, and what falls into the space between.
+The MEx model uses JSON Schema as its primary validation mechanism. Every entity schema enforces structural constraints such as required fields, allowed types, and value patterns that can be checked automatically. This chapter documents what is validated, what is not, and what falls into the space between.
 
 ## Schema validation
 
@@ -50,12 +50,12 @@ This means: the value of `propertyName` must be a valid Concept URI that belongs
 
 ### What validation checks
 
-* The value must be a syntactically valid URL
+* The value must be a syntactically valid URI
 * The URI must exist as a concept in the vocabulary identified by the `useScheme` URI
 
 ### What validation does not check at the schema level
 
-JSON Schema validators do not natively understand `useScheme`, it is a custom keyword. Structural validation will confirm that the value is a string matching the concept identifier pattern, but verifying that the URI actually exists in the declared vocabulary requires an additional validation step. While MEx performs this check, standalone schema validation does not.
+JSON Schema validators do not natively understand `useScheme`; it is a custom keyword. Structural validation will confirm that the value is a string matching the concept identifier pattern, but verifying that the URI actually exists in the declared vocabulary requires an additional validation step. While MEx performs this check, standalone schema validation does not.
 
 ## Cardinality rules
 
@@ -72,12 +72,12 @@ Declared as `"type": "array"` with an items definition. These accept zero or mor
 
 ### Single-value properties
 
-Declared directly as a type (`string`) object (`$ref`) or via `anyOf` with a `null` alternative, when optional.
+Declared directly as a type (`string`), an object (`$ref`), or via `anyOf` with a `null` alternative, when optional.
 
 | Schema declaration | Meaning |
 | --- | --- |
 | `"$ref"` or `"type": "string"` and `"minLength": 1` | Required |
-| `"anyOf": [{"type": null}]` with `"default": null` | Optional, one value or null |
+| `"anyOf": [{"type": "null"}]` with `"default": null` | Optional, one value or null |
 
 ## Cross-Entity validation
 
@@ -85,7 +85,7 @@ Schema validation operates on a single instance in isolation. It cannot verify t
 
 ### Referential integrity
 
-Every property that references another entity (e.g. `contact`) contains a Merged identifier. The backend checks that this identifier resolves to an existing Merged item of the expected type. For example, if `contact` links to `ou-fg36-001`, there must be a `MergedOrganizationalUnit` with identifier `ou-fg36-001` in the graph.
+Every property that references another entity (e.g., `contact`) contains a Merged identifier. The backend checks that this identifier resolves to an existing Merged Item of the expected type. For example, if `contact` links to `ou-fg36-001`, there must be a `MergedOrganizationalUnit` with identifier `ou-fg36-001` in the graph.
 
 ### Provenance references
 
@@ -107,4 +107,4 @@ The specification uses two obligation levels, following standard RFC 2119 langua
 In practice:
 
 * Schema validation covers all MUST requirements. If a record passes schema validation, it satisfies every absolute structural constraint.
-* MAY requirements are opportunities for enrichment. Populating optional fields improves discoverability and export quality but is never required for a record to enter the catalogue.
+* MAY requirements are opportunities for enrichment. Populating optional fields improves discoverability and export quality but is never required for a record to enter the catalog.
