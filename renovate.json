@@ -1,13 +1,27 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "customManagers": [
+        {
+            "customType": "regex",
+            "datasourceTemplate": "github-releases",
+            "depNameTemplate": "astral-sh/uv",
+            "managerFilePatterns": [
+                "/^Makefile$/",
+                "/^mex\\.bat$/"
+            ],
+            "matchStrings": [
+                "UV_VERSION\\s*:?=\\s*(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"
+            ]
+        }
+    ],
     "dependencyDashboard": true,
     "enabledManagers": [
+        "custom.regex",
         "docker-compose",
         "dockerfile",
         "github-actions",
         "html",
         "pep621",
-        "pip_requirements",
         "pre-commit"
     ],
     "gitAuthor": "RKIMetadataExchange <mex@rki.de>",
@@ -55,12 +69,19 @@
             ]
         },
         {
+            "description": "Group all uv version bumps across Makefile, mex.bat, Dockerfile, and GitHub Actions into a single PR",
+            "groupName": "uv",
+            "matchPackageNames": [
+                "astral-sh/uv",
+                "ghcr.io/astral-sh/uv"
+            ]
+        },
+        {
             "description": "Group all non-major Python updates into a single PR",
             "groupName": "python non-major",
             "matchCurrentVersion": "!/^0/",
             "matchManagers": [
-                "pep621",
-                "pip_requirements"
+                "pep621"
             ],
             "matchUpdateTypes": [
                 "minor",
@@ -70,10 +91,13 @@
             ]
         },
         {
-            "description": "Group meta-requirements and pre-commit hooks into a single PR every other week, keeping tools in sync with their hooks",
+            "description": "Group dev dependencies and pre-commit hooks into a single PR every other week, keeping tools in sync with their hooks",
             "groupName": "tooling",
+            "matchDepTypes": [
+                "dev"
+            ],
             "matchManagers": [
-                "pip_requirements",
+                "pep621",
                 "pre-commit"
             ],
             "schedule": [
@@ -140,6 +164,18 @@
             "schedule": [
                 "at any time"
             ]
+        },
+        {
+            "description": "Update mex-common and mex-model together in one PR, majors included, because mex-common pins mex-model to a minor version (needs to be configured after the mex packages rule)",
+            "groupName": "mex-common and mex-model",
+            "matchManagers": [
+                "pep621"
+            ],
+            "matchPackageNames": [
+                "mex-common",
+                "mex-model"
+            ],
+            "separateMajorMinor": false
         }
     ],
     "prFooter": "",
