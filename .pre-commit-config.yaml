@@ -46,7 +46,7 @@ repos:
       files: ^(mex|tests|docs|scripts)/|pyproject\.toml$
       language: system
       pass_filenames: false
-      types: [python]
+      types_or: [python, toml]
     - id: entity-checks
       name: entity checks
       entry: uv run python scripts/check_entities.py
