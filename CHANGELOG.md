@@ -32,47 +32,80 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add missing `msgid_plural` forms for all array fields in `de.po` and `en.po`
 - schema checks now flag msgids scoped to an unknown entity or to an entity that lacks
   the field
-- add examples for `geoNamesId` in `extracted-location` and `merged-location`
-  and for `useScheme` in the extension definition
-- schema checks now require string fields with a regex `pattern` to have
-  `examples` that match that pattern
+- add examples for `geoNamesId` in `extracted-location` and `merged-location` and for
+  `useScheme` in the extension definition
+- schema checks now require string fields with a regex `pattern` to have `examples` that
+  match that pattern
 - add `config/sections.yaml`, with the ordered field sections for every entity type
 - add `<id>.section` labels for all sections to `de.po` and `en.po`
 - entity checks now validate `sections.yaml` against the entity fields and require a
   label for every section
-
-#### Specification chapters (`docs/`)
-
-- `introduction.md`: purpose of the specification (newcomers, experienced users, standards context), chapter overview with target audience per chapter
-- `how-the-model-works.md`:
-  - where the model is used (mex-common, mex-assets/mex-extractors, mex-admin/mex-editor, mex-invenio) incl. BPMN 2.0 process diagram of the metadata generation
-  - namespaces and prefixes (dcat, dcterms, prov, foaf, org, vcard, skos, dpv, healthdcat, dcatde, mex, item, json-schema)
-  - repository layout and the five JSON file types (`entities`, `extension`, `fields`, `i18n`, `vocabularies`), incl. the custom keyword `useScheme`
+- new specification chapter `docs/introduction.md`: purpose of the specification
+  (newcomers, experienced users, standards context), chapter overview with target
+  audience per chapter
+- new specification chapter `docs/how-the-model-works.md`:
+  - where the model is used (mex-common, mex-assets/mex-extractors,
+    mex-admin/mex-editor, mex-invenio) incl. BPMN 2.0 process diagram of the metadata
+    generation
+  - namespaces and prefixes (dcat, dcterms, prov, foaf, org, vcard, skos, dpv,
+    healthdcat, dcatde, mex, item, json-schema)
+  - repository layout and the five JSON file types (`entities`, `extension`, `fields`,
+    `i18n`, `vocabularies`), incl. the custom keyword `useScheme`
   - identifier system (format, generation rules, stability guarantees)
-  - lifecycle of a MEx item in five stages (extraction, storage and merging, manual curation, publication, metadata updates) and the rationale for the Extracted/Merged variants
-- `entity-conventions.md`:
+  - lifecycle of a MEx item in five stages (extraction, storage and merging, manual
+    curation, publication, metadata updates) and the rationale for the Extracted/Merged
+    variants
+- new specification chapter `docs/entity-conventions.md`:
   - Extracted vs. Merged entities, properties unique to each variant
   - conditional modeling of Merged entities depending on `supersededBy`
-  - per-entity guidance for all entity types (AccessPlatform, Activity, BibliographicResource, Concept, ConceptScheme, Consent, ContactPoint, Distribution, Location, Organization, OrganizationalUnit, Person, PrimarySource, Resource, ResourceSeries, Variable, VariableGroup) with "When to use", "Common pitfalls", schema detail and generated example JSON instances
-- `deduplication-mechanism.md`: manual deduplication by metadata managers via MEx Admin, the `supersededBy` property, the three-step merging workflow, the resulting "tombstone item" and the validation contract for superseded Merged Items
-- `controlled-vocabularies.md`: generated vocabulary list incl. "used by" entity types, alignment with EU vocabularies and other standards, governance (local copies of external vocabularies, change requests, adding/deprecating/retiring concepts, procedure for synchronizing local copies, which is documented only in this chapter), vocabulary details with one concept table per vocabulary, showing label, identifier, definition and `exactMatch`
-- `validation-rules.md`: schema validation (JSON Schema Draft 2020-12, closed content model, required/optional properties, field type constraints, read-only properties), vocabulary validation (`useScheme` and its limits), cardinality rules, cross-entity validation (referential integrity, provenance references, behavior on failure) and obligation levels (MUST / MAY)
-- `mappings.md`: MEx as a DCAT-inspired model (DCAT 2.0, PROV-O, SKOS, HealthDCAT-AP, Organization Ontology, DPV), conceptual mapping with the three interoperability levels (A/E/P), annotation properties, MEx-specific extensions beyond DCAT, HealthDCAT-AP background, entity mapping and implementation notes (EHDS)
-- `maintaining-the-specification.md`: principles, sources of content, documentation toolchain and quality gates, change workflow (PR, release, docs deployment to GitHub Pages), checklists for model changes, maintenance of extensions and dependencies, roles and responsibilities
+  - per-entity guidance for all entity types (AccessPlatform, Activity,
+    BibliographicResource, Concept, ConceptScheme, Consent, ContactPoint, Distribution,
+    Location, Organization, OrganizationalUnit, Person, PrimarySource, Resource,
+    ResourceSeries, Variable, VariableGroup) with "When to use", "Common pitfalls",
+    schema detail and generated example JSON instances
+- new specification chapter `docs/deduplication-mechanism.md`: manual deduplication by
+  metadata managers via MEx Admin, the `supersededBy` property, the three-step merging
+  workflow, the resulting "tombstone item" and the validation contract for superseded
+  Merged Items
+- new specification chapter `docs/controlled-vocabularies.md`: generated vocabulary list
+  incl. "used by" entity types, alignment with EU vocabularies and other standards,
+  governance (local copies of external vocabularies, change requests,
+  adding/deprecating/retiring concepts, procedure for synchronizing local copies, which
+  is documented only in this chapter), vocabulary details with one concept table per
+  vocabulary, showing label, identifier, definition and `exactMatch`
+- new specification chapter `docs/validation-rules.md`: schema validation (JSON Schema
+  Draft 2020-12, closed content model, required/optional properties, field type
+  constraints, read-only properties), vocabulary validation (`useScheme` and its
+  limits), cardinality rules, cross-entity validation (referential integrity, provenance
+  references, behavior on failure) and obligation levels (MUST / MAY)
+- new specification chapter `docs/mappings.md`: MEx as a DCAT-inspired model (DCAT 2.0,
+  PROV-O, SKOS, HealthDCAT-AP, Organization Ontology, DPV), conceptual mapping with the
+  three interoperability levels (A/E/P), annotation properties, MEx-specific extensions
+  beyond DCAT, HealthDCAT-AP background, entity mapping and implementation notes (EHDS)
+- new specification chapter `docs/maintaining-the-specification.md`: principles, sources
+  of content, documentation toolchain and quality gates, change workflow (PR, release,
+  docs deployment to GitHub Pages), checklists for model changes, maintenance of
+  extensions and dependencies, roles and responsibilities
 - `docs/index.md`: new entry page with table of contents for all chapters
-- `docs/img/`: process diagrams and images (MEx metadata generation BPMN 2.0 workflow, MEx git relations) incl. `.drawio` sources
-
-#### Documentation toolchain
-
-- new Sphinx extension `docs/_ext/mex_schema.py` with the directives `{mex-entity}`, `{mex-field}` and `{mex-entity-list}`, which embed schemas of single entities/fields into markdown pages
-- new Sphinx extension `docs/_ext/mex_example.py` with the directive `{mex-example}`, which renders example JSON instances of entities generated with `mex-artificial`
-- new Sphinx extension `docs/_ext/jsonschema_patches.py`, which adapts the rendering of `sphinx-jsonschema` to the MEx schemas:
-  - `useScheme` properties get a row linking to their vocabulary, and their examples link to the concepts
+- `docs/img/`: process diagrams and images (MEx metadata generation BPMN 2.0 workflow,
+  MEx git relations) incl. `.drawio` sources
+- new Sphinx extension `docs/_ext/mex_schema.py` with the directives `{mex-entity}`,
+  `{mex-field}` and `{mex-entity-list}`, which embed schemas of single entities/fields
+  into markdown pages
+- new Sphinx extension `docs/_ext/mex_example.py` with the directive `{mex-example}`,
+  which renders example JSON instances of entities generated with `mex-artificial`
+- new Sphinx extension `docs/_ext/jsonschema_patches.py`, which adapts the rendering of
+  `sphinx-jsonschema` to the MEx schemas:
+  - `useScheme` properties get a row linking to their vocabulary, and their examples
+    link to the concepts
   - `default` and `pattern` values are rendered verbatim as inline code
   - `:ref:` / `:jsonschema-ref:` roles are converted to MyST syntax
-- new dependency group `docs` (`mex-artificial>=3,<4`), installed by default together with `dev` (`tool.uv.default-groups`)
+- new dependency group `docs` (`mex-artificial>=3,<4`), installed by default together
+  with `dev` (`tool.uv.default-groups`)
 - `docs/_static/custom.css`: styling for the new docs pages
-- new tests for the docs toolchain: `tests/test_docs_build.py` (docs build without warnings), `tests/test_docs_jsonschema_patches.py`, `tests/test_docs_mex_example.py`, `tests/test_docs_mex_schema.py`, `tests/test_docs_vocabularies.py`
+- new tests for the docs toolchain: `tests/test_docs_build.py` (docs build without
+  warnings), `tests/test_docs_jsonschema_patches.py`, `tests/test_docs_mex_example.py`,
+  `tests/test_docs_mex_schema.py`, `tests/test_docs_vocabularies.py`
 
 ### Changes
 
@@ -91,12 +124,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - scope `keyword.description` per entity in `de.po`, matching `en.po`
 - silence dennis `W302` warnings for entity labels that are correctly identical to
   their msgid, e.g. `Person`
-- all documentation pages are now written in Markdown (MyST) instead of reStructuredText (`source_suffix = {".md": "markdown"}`)
-- `docs/conf.py` rewritten: extensions are loaded from `docs/_ext`, `myst_parser` is enabled (with `colon_fence`, `fieldlist`, `deflist` and heading anchors up to level 3)
-- `docs/vocabularies.py` moved to `docs/_ext/vocabularies.py`; new directive `mexvocabularylist` that lists vocabularies incl. the entity types using them; the concept tables of `mexvocabularies` get a new column "Exact match" with the `exactMatch` values of each concept
+- all documentation pages are now written in Markdown (MyST) instead of reStructuredText
+  (`source_suffix = {".md": "markdown"}`)
+- `docs/conf.py` rewritten: extensions are loaded from `docs/_ext`, `myst_parser` is
+  enabled (with `colon_fence`, `fieldlist`, `deflist` and heading anchors up to level 3)
+- `docs/vocabularies.py` moved to `docs/_ext/vocabularies.py`; new directive
+  `mexvocabularylist` that lists vocabularies incl. the entity types using them; the
+  concept tables of `mexvocabularies` get a new column "Exact match" with the
+  `exactMatch` values of each concept
 - `pyproject.toml`:
-  - `sphinx-jsonschema>=1.19` raised to `>=1.20`; new dev dependencies `docutils>=0.21`, `myst-parser>=3`, `sphinx<9`, `types-docutils`
-  - coverage omit narrowed from `docs/*` to `docs/conf.py`, so that the docs extensions are covered by tests
+  - `sphinx-jsonschema>=1.19` raised to `>=1.20`; new dev dependencies `docutils>=0.21`,
+    `myst-parser>=3`, `sphinx<9`, `types-docutils`
+  - coverage omit narrowed from `docs/*` to `docs/conf.py`, so that the docs extensions
+    are covered by tests
   - removed the mypy override that ignored the former modules `navigation` and `schemas`
 - `.pre-commit-config.yaml`: the `mypy` hook now also checks the `docs` directory
 - `tests/conftest.py`: adapted to the new docs tests
@@ -106,8 +146,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - remove the stray `entityType` key from `activity-type-1` and `activity-type-3`
 - `docs/index.rst`, replaced by `docs/index.md`
-- `docs/navigation.py` (derived the sidebar from the sections and directives of the docs index; navigation is now handled by the MyST `toctree`) and `tests/test_navigation.py`
-- `docs/schemas.py` (the `mexschemas` directive and the rendering of the `supersededBy` gate) and `tests/test_schemas.py`, replaced by `docs/_ext/mex_schema.py` and `docs/_ext/jsonschema_patches.py`
+- `docs/navigation.py` (derived the sidebar from the sections and directives of the docs
+  index; navigation is now handled by the MyST `toctree`) and `tests/test_navigation.py`
+- `docs/schemas.py` (the `mexschemas` directive and the rendering of the `supersededBy`
+  gate) and `tests/test_schemas.py`, replaced by `docs/_ext/mex_schema.py` and
+  `docs/_ext/jsonschema_patches.py`
 
 ### Fixed
 
@@ -130,17 +173,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.3.0] - 2026-11-25
 
-#### mex/model/entities/
+### Added
 
-- in `extracted-resource.json` and `merged-resource.json`:
-  - new property `geopoliticalResolution`, using the new vocabulary
-    `geopolitical-resolution.json` (RKIMEX-133)
-  - new property `relatedActivity`, referencing a merged Activity (RKIMEX-137)
-
-#### mex/model/vocabularies/
-
-- new vocabulary `datatype-standardized.json`: data types as defined by CSVW and
-  XML Schema (RKIMEX-84); not yet used by any entity
+- new property `geopoliticalResolution` in resource, using the new vocabulary
+  `geopolitical-resolution.json` (RKIMEX-133)
+- new property `relatedActivity` in resource, referencing a merged Activity (RKIMEX-137)
+- new vocabulary `datatype-standardized.json`: data types as defined by CSVW and XML
+  Schema (RKIMEX-84); not yet used by any entity
 - new vocabulary `geopolitical-resolution.json` (RKIMEX-127)
 - new vocabulary `health-standard.json`, aligned with the HealthDCAT-AP standards
   vocabulary (RKIMEX-123)
@@ -149,60 +188,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changes
 
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.1.0
-
-#### mex/model/entities/
-
-- all entities (where applicable):
-  - BREAKING: `contact`: remove Person as range, in AccessPlatform, Activity,
-    PrimarySource, Resource and ResourceSeries (RKIMEX-38)
-  - `documentation`: change `closeMatch` from `dct:isReferencedBy` to `foaf:page`
-  - replace the HealthDCAT-AP namespace `http://healthdataportal.eu/ns/health#`
-    in annotation properties with the official one announced for Release 9,
-    `https://data.health.europa.eu/healthdcat-ap/ns/health/`
-
-- in `extracted-resource.json` and `merged-resource.json`:
-  - BREAKING: make `description` and `keyword` required (RKIMEX-81, RKIMEX-52)
-  - BREAKING: `conformsTo`: change range from free text to the new vocabulary
-    `health-standard.json` (RKIMEX-37)
-  - BREAKING: `spatial`: change range from text to a merged-location#identifier
-    (RKIMEX-125)
-  - `keyword`: change range to include `fields/link.json` (RKIMEX-52)
-
-- in `extracted-resource-series.json` and `merged-resource-series.json`:
-  - BREAKING: `spatial`: change range from text to a merged-location#identifier
-  - `keyword`: change range to include `fields/link.json`
-
-- in `extracted-bibliographic-resource.json` and `merged-bibliographic-resource.json`:
-  - `keyword`: change range to include `fields/link.json`
-
-- in `extracted-primary-source.json` and `merged-primary-source.json`:
-  - remove `dcat:Catalog` from the class `closeMatch`
-
-#### mex/model/i18n
-
-- de.po & en.po:
-  - add translation entries for the new and changed properties, and for the
-    ResourceSeries fields
-  - remove duplicate entries, and file `isbnIssn` under BibliographicResource
-    instead of Activity
-
-#### mex/model/vocabularies
-
+- BREAKING: remove Person as range of `contact` in access-platform, activity,
+  primary-source, resource and resource-series (RKIMEX-38)
+- BREAKING: make `description` and `keyword` required in resource (RKIMEX-81, RKIMEX-52)
+- BREAKING: change range of `conformsTo` in resource from free text to the new
+  vocabulary `health-standard.json` (RKIMEX-37)
+- BREAKING: change range of `spatial` in resource and resource-series from text to a
+  merged-location#identifier (RKIMEX-125)
+- change range of `keyword` in resource, resource-series and bibliographic-resource to
+  include `fields/link.json` (RKIMEX-52)
+- change `closeMatch` of `documentation` from `dct:isReferencedBy` to `foaf:page` in all
+  entities (where applicable)
+- replace the HealthDCAT-AP namespace `http://healthdataportal.eu/ns/health#` in
+  annotation properties of all entities (where applicable) with the official one
+  announced for Release 9, `https://data.health.europa.eu/healthdcat-ap/ns/health/`
+- remove `dcat:Catalog` from the class `closeMatch` of primary-source
+- add translation entries for the new and changed properties, and for the ResourceSeries
+  fields, to `de.po` and `en.po`
+- remove duplicate entries from `de.po` and `en.po`, and file `isbnIssn` under
+  BibliographicResource instead of Activity
 - all vocabularies: BREAKING: `definition` is now a list of `de`/`en` objects and
   `broader` a list of concept identifiers
 - `concept-schemes.json`: add `de`/`en` descriptions to the schemes that had none
 - `access-restriction.json`: add exactMatches to the EU access-right vocabulary
 - `coding-system.json`: add concepts EMDN, DICOM-CT, EMA-SPOR, NCIT, HPO, ORDO,
-  OHDSI-VOCAB, NPU, WHODRUG and ICD-10-NAT, and update matches to HealthDCAT-AP
-  Release 8 URIs.
-- `frequency.json`: add concepts "every 5 years", "every 10 years", "as needed",
-  "never" and "other", and exactMatches to the EU frequency vocabulary (RKIMEX-43).
-  BREAKING: remove `frequency-5` (three times a year), `frequency-9` (semimonthly),
-  `frequency-11` (three times a month) and `frequency-14` (three times a week)
+  OHDSI-VOCAB, NPU, WHODRUG and ICD-10-NAT, and update matches to HealthDCAT-AP Release
+  8 URIs.
+- `frequency.json`: add concepts "every 5 years", "every 10 years", "as needed", "never"
+  and "other", and exactMatches to the EU frequency vocabulary (RKIMEX-43). BREAKING:
+  remove `frequency-5` (three times a year), `frequency-9` (semimonthly), `frequency-11`
+  (three times a month) and `frequency-14` (three times a week)
 - `health-category.json`: update matches to HealthDCAT-AP Release 8 URIs
-- `license.json`: extend from one license to the 729 licenses of the SPDX license
-  list, with the SPDX identifier as `prefLabel` and the full name as `altLabel`
-  (RKIMEX-136)
+- `license.json`: extend from one license to the 729 licenses of the SPDX license list,
+  with the SPDX identifier as `prefLabel` and the full name as `altLabel` (RKIMEX-136)
 - `resource-creation-method.json`: update matches to HealthDCAT-AP Release 8 URIs;
   change the English `prefLabel` of `resource-creation-method-4` to "Laboratory"
 
@@ -230,71 +248,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- extend `schema-checks` array validation: flag an array property that has
-  both `minItems` and a `default` set
+- extend `schema-checks` array validation: flag an array property that has both
+  `minItems` and a `default` set
 - extend `schema-checks` annotation validation: flag `closeMatch` and `exactMatch`
   values that are not arrays, on entity properties and vocabulary concepts
+- new entity type location (`extracted-location.json` and `merged-location.json`) with
+  the required property `name` (RKIMEX-126)
+- new property `hasVersion` in resource, with translation entries in `de.po` and `en.po`
 
-#### mex/model/entities/
+### Changes
 
-- new entity type: `extracted-location.json` and `merged-location.json`
-  Including the following required descriptive properties (RKIMEX-126):
-  - name
-
-- in `extracted-resource.json` and `merged-resource.json`
-  New property:
-  - `hasVersion`, relating translation entries in de.po, en.po
-
-- all entities (where applicable):
-  - Switching annotation properties sameAs, subpropertyOf to closeMatch in
-  - Replacing $comment entries by indicating source in HealthDCAT-AP with closeMatch
-
-- in `extracted-access-platform.json` and `merged-access-platform.json`:
-  - make `title` required
-
-- in `extracted-activity.json` and `merged-activity.json`
-  - `externalAssociate`: remove person as range
-
-- in `extracted-organization.json` and `merged-organization.json`:
-  - `country`: change range to accept a merged-location#identifier
-
-- in `extracted-primary-source.json` and `merged-primary-source.json`:
-  - make `title` required
-
-- in `extracted-resource-series.json` and `merged-resource-series.json`:
-  - `hasLegalBasis`: change range to include `fields/text.json`and `fields/link.json`
-
-- in `extracted-resource.json` and `merged-resource.json`:
-  - `hasLegalBasis`: change range to include `fields/text.json`and `fields/link.json`
-  - `hasPurpose`: change range of property to vocabulary `purpose.json` and amending
-    translation entries in de.po, en.po accordingly
-  - `qualityInformation`: new definition/ usage note, amended translation entries in
-    de.po, en.po
-  - add `hasVersion`
-  - make `resourceCreationMethod` required
-
-- in `extracted-person.json` and `merged-person.json`:
-  - make `fullName` required
-
-#### mex/model/extension
-
-- definition.json:
-  - delete  `sameAs`and `subPropertyOf`
-
-#### mex/model/i18n
-
-- de.po & en.po:
-  - amending translation entries for added/changed entities and properties
-
-#### mex/model/vocabularies
-
+- new template <https://github.com/robert-koch-institut/mex-template/releases/tag/2.0.1>
+- replace `$comment` entries by indicating source in HealthDCAT-AP with `closeMatch` in
+  all entities (where applicable)
+- make `title` required in access-platform and primary-source
+- make `fullName` required in person
+- make `resourceCreationMethod` required in resource
+- remove person as range of `externalAssociate` in activity
+- change range of `country` in organization to accept a merged-location#identifier
+- change range of `hasLegalBasis` in resource and resource-series to include
+  `fields/text.json` and `fields/link.json`
+- change range of `hasPurpose` in resource to vocabulary `purpose.json` and amend
+  translation entries in `de.po` and `en.po` accordingly
+- new definition/usage note for `qualityInformation` in resource, with amended
+  translation entries in `de.po` and `en.po`
+- delete `sameAs` and `subPropertyOf` from `extension/definition.json`
+- amend translation entries for added/changed entities and properties in `de.po` and
+  `en.po`
 - `concept-schemes.json`: remove `https://mex.rki.de/item/country`
 - `language.json`: add concepts (all EU official languages + Chinese, Turkish, Japanese
   and Arabic) and exactMatches to terms from EU vocabularies
 - `health-category.json`: change `prefLabel` of concepts
 - `resource-creation-method.json`: add concepts and their respective matches to EU terms
-- `country.json`: deleted, because we decided to have locations as entities and not in a
-  vocabulary
+
+### Removed
+
+- `mex/model/vocabularies/country.json`: deleted, because we decided to have locations
+  as entities and not in a vocabulary
 
 ### Fixed
 
@@ -329,7 +319,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
-- new template <https://github.com/robert-koch-institut/mex-template/releases/tag/2.0.1>
 - new template <https://github.com/robert-koch-institut/mex-template/releases/tag/2.0.0>
 
 ### Fixed
@@ -365,11 +354,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - added custom rendering for vocabularies on the schema docs page
 - introduce I18N_PO_DATA_BY_LANGUAGE to get raw gettext data
+- mex/model/vocabularies/country.json (RKIMEX-103), registered in concept-schemes.json
+- property `country` in extracted- and merged-organization.json (RKIMEX-73)
 
 ### Changes
 
 - render whole directories of schemas on the docs page with a new `mexschemas` directive
 - derive the docs navigation sidebar from the sections and directives of the docs index
+- change annotation properties sameAs and subPropertyOf to closeMatch
 
 ### Fixed
 
@@ -384,63 +376,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- linter for po files
-
-#### Added Vocabulary file
-
 - mex/model/vocabularies/coding-system.json (RKIMEX-25)
 - mex/model/vocabularies/purpose.json (RKIMEX-100)
-
 - add vocabularies to concept-schemes.json
-
-#### Added extracted- and merged-resource-series.json
-
-A new entity type, including the following properties (RKIMEX-14):
-
-- accessPlatform
-- accrualPeriodicity
-- alternativeTitle
-- contact
-- description (required)
-- documentation
-- end
-- hasLegalBasis
-- keyword
-- publisher
-- spatial
-- start
-- theme
-- title (required)
-
-#### Added properties to mex/model/extension/definition.json
-
-- closeMatch (RKIMEX-116)
-- exactMatch (RKIMEX-116)
-
-#### Added properties to extracted- and merged-organization.json
-
-- country (RKIMEX-73)
-
-#### Added properties to extracted- and merged-resource.json
-
-- hasPurposeDescription (RKIMEX-106)
-- inSeries (RKIMEX-13)
-- inSeriesFirstResource
-- inSeriesLastResource
-- landingPage (RKIMEX-27)
-- version (RKIMEX-111)
-- hasCodingSystem (RKIMEX-25)
+- new entity type resource-series (`extracted-resource-series.json` and
+  `merged-resource-series.json`) with the required properties `description` and `title`,
+  and the properties `accessPlatform`, `accrualPeriodicity`, `alternativeTitle`,
+  `contact`, `documentation`, `end`, `hasLegalBasis`, `keyword`, `publisher`, `spatial`,
+  `start` and `theme` (RKIMEX-14)
+- added properties `closeMatch` and `exactMatch` to mex/model/extension/definition.json
+  (RKIMEX-116)
+- added properties to resource: `hasPurposeDescription` (RKIMEX-106), `inSeries`
+  (RKIMEX-13), `inSeriesFirstResource`, `inSeriesLastResource`, `landingPage`
+  (RKIMEX-27), `version` (RKIMEX-111) and `hasCodingSystem` (RKIMEX-25)
 
 ### Changes
 
+- new template <https://github.com/robert-koch-institut/mex-template/releases/tag/1.5.0>
 - Changed files by adding translation entries for entities named in added: en.po, de.po
-- change annotation properties sameAs and subPropertyOf to closeMatch. delete sameAs and
-  subPropertyOf from extension/definition.json
 
 ### Fixed
 
 - resource series model
-- property identifier in merged-resource-series.json
 
 ## [5.0.3] - 2026-07-15
 
@@ -479,30 +436,15 @@ A new entity type, including the following properties (RKIMEX-14):
 
 ## [5.0.0] - 2026-06-02
 
-#### Added Vocabulary file
+### Added
 
 - mex/model/vocabularies/health-category.json (RKIMEX-62)
-
-#### Added properties to extracted- and merged-resource.json
-
-- analytics (RKIMEX-12)
-- end (RKIMEX-87)
-- hasCodeValues (RKIMEX-30)
-- healthCategory (RKIMEX-46)
-- numberOfRecords (RKIMEX-55)
-- numberOfUniqueIndividuals (RKIMEX-55)
-- relatedResource (RKIMEX-70)
-- sample (RKIMEX-28)
-- source (RKIMEX-18)
-- start (RKIMEX-87)
-
-#### Added properties to extracted- and merged-activity.json
-
-- relatedActivity (RKIMEX-69)
-
-#### Added properties to extracted- and merged-primary-source.json
-
-- contributor (RKIMEX-77)
+- added properties to resource: `analytics` (RKIMEX-12), `end` (RKIMEX-87),
+  `hasCodeValues` (RKIMEX-30), `healthCategory` (RKIMEX-46), `numberOfRecords`
+  (RKIMEX-55), `numberOfUniqueIndividuals` (RKIMEX-55), `relatedResource` (RKIMEX-70),
+  `sample` (RKIMEX-28), `source` (RKIMEX-18) and `start` (RKIMEX-87)
+- added property `relatedActivity` to activity (RKIMEX-69)
+- added property `contributor` to primary-source (RKIMEX-77)
 
 ### Changes
 
@@ -518,6 +460,10 @@ A new entity type, including the following properties (RKIMEX-14):
 
 ## [4.10.2] - 2026-04-01
 
+### Fixed
+
+- fix pypi-publish permissions
+
 ## [4.10.1] - 2026-04-01
 
 ### Changes
@@ -532,7 +478,6 @@ A new entity type, including the following properties (RKIMEX-14):
 ### Fixed
 
 - compare dict lookup lengths against file counts, not static values
-- fix pypi-publish permissions
 
 ## [4.10.0] - 2026-02-12
 
@@ -865,4 +810,77 @@ A new entity type, including the following properties (RKIMEX-14):
 
 ### Added
 
-- first version with changelog
+- added `null` as an allowed value and as the default for non-required single-value
+  fields of all entities
+- added empty arrays as defaults for list fields of all entities without `minItems`
+- added `examples` to the individual properties of the link and text fields, replacing
+  the examples for the whole objects
+- pyproject.toml, to build the python package with poetry
+- yaml check in the pre-commit hooks
+
+### Changes
+
+- BREAKING: made `notation` required in concept
+- BREAKING: changed pattern of the identifier field from UUIDs to alphanumeric strings
+  with 14 to 22 characters
+- moved the json schemas from `schema` to `mex/model`
+- moved the specification from `conceptual-model` to `docs`
+- use `anyOf` instead of `oneOf` for `contact` in access-platform, consistent with all
+  other union types
+- run the pre-commit hooks on all files instead of only the schemas
+- update pre-commit to 3.6.0
+
+### Removed
+
+- setup.py, replaced by pyproject.toml
+
+### Fixed
+
+- put `examples` and `useScheme` on the correct levels for array and union fields
+
+## [2.1.1] - 2023-11-23
+
+### Added
+
+- setup.py, to make the schemas installable as a python package
+- linting badge, tagline and explanation of the FAIR principles in the README
+- allow running the linting workflow manually
+- added `examples` to `license` in distribution, and to `created`, `meshId` and
+  `modified` in resource
+- added `useScheme` to `license` in distribution
+
+### Changes
+
+- BREAKING: changed `start` and `end` in activity from strings to arrays
+- updated `examples` for names and `orcidId` in person, and for `issued` and `modified`
+  in distribution
+- renamed the `default` github workflow to `linting`
+- extended the gitignore file
+- update pre-commit and its hooks
+
+### Fixed
+
+- BREAKING: fixed typo in resource property `wasGenereatedBy`, now `wasGeneratedBy`
+- BREAKING: fixed pattern of `meshId` in resource to expect `http://` instead of
+  `https://`
+- fixed escaping in the email patterns of contact-point, organizational-unit and person
+- added missing `type` to the date and date-time variants of `issued` and `modified` in
+  distribution, and of `created` and `modified` in resource
+- fixed typo in the `useScheme` of `technicalAccessibility` in access-platform
+- fixed concept URIs in the `examples` of `technicalAccessibility` in access-platform
+  and `dataType` in variable
+- fixed phony target in Makefile
+
+## [2.1.0] - 2023-07-10
+
+### Added
+
+- first open-source version
+- specification of the conceptual model
+- json schemas for the entity types access-platform, activity, concept, concept-scheme,
+  contact-point, distribution, organization, organizational-unit, person,
+  primary-source, resource, variable and variable-group
+- json schemas for the fields identifier, link and text
+- json schema extension with the custom properties `sameAs`, `subPropertyOf` and
+  `useScheme`
+- linting with pre-commit, as a local command and as a github workflow
