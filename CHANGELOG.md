@@ -19,16 +19,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.4.0
+- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.3.1
 - BREAKING: renamed required property `containedBy` to `usedIn` in variable-group, in
   order to harmonize with `Variable.usedIn`
 - BREAKING: changed items of `valueSet` in variable from strings to `fields/category`
   objects (`value`, `label`, `language`)
-- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.4.0
-- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.3.1
+- BREAKING: reworked vocabulary `datatype-standardized.json` to a flat list of the
+  relevant XSD datatypes: removed 24 concepts and reassigned most of the remaining
+  identifiers to different datatypes
 - adapted translations according to the declared changes made in mex/model/entities
 - adapted `config/sections.yaml` to the new `Variable` and `VariableGroup` fields
 - `concept-schemes.json`: the `datatype-standardized` scheme is now based on the XSD
   datatypes instead of the CSVW datatypes (new label and description)
+- updated `closeMatch` annotations of variable and variable-group
+- updated description of `sample` in resource
 
 ### Deprecated
 
