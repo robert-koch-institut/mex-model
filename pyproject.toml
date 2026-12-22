@@ -11,18 +11,23 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "cruft>=2",
     "docutils>=0.21",
     "ipdb>=0.13",
     "jsonschema>=4",
+    "mex-release>=1",
     "mypy>=1",
     "myst-parser>=3",
+    "pre-commit-uv>=4",
+    "pre-commit>=4",
     "pytest-cov>=7",
     "pytest-random-order>=1",
     "pytest-xdist>=3",
     "pytest>=9",
     "pyyaml>=6",
     "referencing>=0.37",
-    "ruff>=0.16",
+    "ruff>=0.17",
+    "sigstore>=4",
     "sphinx-jsonschema>=1.20",
     "sphinx<9",
     "types-docutils",
@@ -136,6 +141,14 @@ convention = "google"
 # mex-model itself, so it is kept out of the package dependencies and only installed
 # for development, where uv resolves that requirement to this local project
 default-groups = ["dev", "docs"]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'win32' and platform_machine == 'ARM64'",
+]
 
 [build-system]
 requires = ["hatchling>=1.28.0"]
