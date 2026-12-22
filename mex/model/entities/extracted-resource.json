@@ -870,7 +870,7 @@
                 "http://www.w3.org/ns/adms/sample"
             ],
             "default": [],
-            "description": "A sample distribution of the dataset, which can be anonymized or synthetic data, or the data dictionary.",
+            "description": "A sample distribution of the dataset, which can be anonymized or synthetic data.",
             "items": {
                 "$ref": "/mex/model/entities/merged-distribution#/identifier"
             },
