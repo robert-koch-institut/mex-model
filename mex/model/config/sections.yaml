@@ -325,13 +325,16 @@ ResourceSeries:
 Variable:
   - id: general
     fields:
-      - label
+      - title
+      - technicalName
       - description
-      - dataType
+      - datatypeInPrimarySource
+      - datatypeStandardized
+      - surveyInstrument
   - id: values
     fields:
       - valueSet
-      - codingSystem
+      - propertyURL
   - id: relatedResources
     fields:
       - belongsTo
@@ -339,7 +342,7 @@ Variable:
 VariableGroup:
   - id: general
     fields:
-      - label
+      - title
   - id: relatedResources
     fields:
-      - containedBy
+      - usedIn
